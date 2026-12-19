@@ -105,3 +105,29 @@
 - **Runner:** `src/run.py` (fcntl-locked JSON ledger, multi-process workers, stale-pid reclaim, disk guard) and
   `src/tracks.py` (MB/A/B grids and filters). The MB ledger has 268 windows with ≥500 tracklets (2003–2026),
   in a fixed shuffled order. First run: 10 windows, 5 workers.
+
+## 2026-12-19 (late afternoon): first windows of MB, A and B
+
+- **Self-test fixed:** after the 6-D change the test measured the cluster spread in position only, so ε was too
+  small for the 6-D metric. It now uses the same metric as the clustering. PASS (5/5).
+- **V1s (χ² acceptance) vs V1n:** 163 vs 173 real links, 0 control in both. Unusual short-arc fits drop from
+  12 e>1 / 6 i>90 to 1 / 0. The T09 faint mis-links are gone.
+- **MB ledger order** is a fixed shuffle (seed 0), so early windows sample all survey eras.
+- **Track A pre-filters:**
+  - The unbound/retrograde state filter is now applied *before* propagation (energy and angular momentum are
+    conserved).
+  - Tracklets in the Holman 2018 main-belt rate box (at r = 2.5 au) are removed first: 31,687 → 3,146 in the
+    test window, and candidates per 60 hypotheses fall from 26,794 to 1,218. Without the cut, Track A would
+    take ~10 min of linking per window plus hours of fitting.
+- **Bug found and fixed:** the first Track A attempt crashed (detections not subset with the tracklets), and
+  killing the parent with `pkill -f "run.py work"` left 6 spawned workers **orphaned** and still writing old-code
+  window files. They were stopped by PID; the 3 stale window files were moved to `runs/trkA_v1/_stale/` and the
+  windows re-run. `run.py` now has a parent-death watchdog, a `stop` command, and records the code version per
+  window.
+- **Results (10–17 windows per track):** see the table in STATUS.md. Real/control links: MB 160/0, A 12/0,
+  B 24/0. The 7 unusual fits all have bound/prograde alternatives within Δχ² ≤ 2.7, so there are **no
+  candidates**. As expected from the method, most A/B links are ordinary main-belt orbits that pass the loose
+  state filters at a wrong (r, ṙ) hypothesis.
+- **Cost:** Track A dense windows take ~400–1000 s; one Track B window (57574, 9.7k tracklets) took over 1 h.
+  These need caps before Phase 2b.
+- CLAUDE.md was not updated (the edit was blocked by the permission classifier); it is flagged in STATUS.md.

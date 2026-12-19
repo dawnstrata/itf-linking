@@ -1,0 +1,1179 @@
+{
+"windows": {
+"53676.4621": {
+"state": "done",
+"n_trk": 0,
+"pid": 67728,
+"start": 1797695258.8013282,
+"end": 1797695331.278074,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 39.26944327354431
+},
+"61177.2317": {
+"state": "done",
+"n_trk": 0,
+"pid": 70390,
+"start": 1797697034.508729,
+"end": 1797697062.325361,
+"n_real": 1,
+"n_ctrl": 0,
+"fit_s": 0.7530057430267334
+},
+"56393.2763": {
+"state": "done",
+"n_trk": 0,
+"pid": 70400,
+"start": 1797697036.5565262,
+"end": 1797697066.856214,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 13.682512998580933
+},
+"56038.9092": {
+"state": "done",
+"n_trk": 0,
+"pid": 67739,
+"start": 1797695265.238799,
+"end": 1797695296.964382,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 0.0006439685821533203
+},
+"60468.4975": {
+"state": "done",
+"n_trk": 0,
+"pid": 67745,
+"start": 1797695267.247047,
+"end": 1797695311.132019,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 0.0011487007141113281
+},
+"52613.3609": {
+"state": "done",
+"n_trk": 0,
+"pid": 67739,
+"start": 1797695296.966721,
+"end": 1797695315.383019,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 1.676722764968872
+},
+"55773.1339": {
+"state": "done",
+"n_trk": 1669,
+"pid": 67478,
+"start": 1797695170.108192,
+"end": 1797695193.2424052,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 0.0005056858062744141
+},
+"60645.6811": {
+"state": "done",
+"n_trk": 0,
+"pid": 67474,
+"start": 1797695297.883988,
+"end": 1797696381.828052,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 987.3811292648315
+},
+"58814.7846": {
+"state": "done",
+"n_trk": 0,
+"pid": 67745,
+"start": 1797695311.1345,
+"end": 1797696176.5675268,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 763.9441330432892
+},
+"57574.4998": {
+"state": "done",
+"n_trk": 0,
+"end": 1797695313.273213,
+"n_real": 3,
+"n_ctrl": 0,
+"fit_s": 33.52712368965149
+},
+"56747.6433": {
+"state": "done",
+"n_trk": 0,
+"end": 1797695461.404211,
+"error": "index 1003 is out of bounds for axis 0 with size 1003",
+"tries": 1,
+"pid": 67732,
+"start": 1797695314.261072,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 91.07115721702576
+},
+"59493.9881": {
+"state": "done",
+"n_trk": 0,
+"pid": 70411,
+"start": 1797697038.793866,
+"end": 1797697399.09022,
+"n_real": 1,
+"n_ctrl": 0,
+"fit_s": 313.85275888442993
+},
+"56511.3986": {
+"state": "done",
+"n_trk": 3654,
+"pid": 67728,
+"start": 1797695331.291806,
+"end": 1797695414.1566122,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 58.14667272567749
+},
+"56983.8880": {
+"state": "done",
+"n_trk": 9160,
+"pid": 70424,
+"start": 1797697040.894725,
+"end": 1797697179.678665,
+"n_real": 3,
+"n_ctrl": 0,
+"fit_s": 97.14755010604858
+},
+"60793.3340": {
+"state": "done",
+"n_trk": 5124,
+"pid": 67490,
+"start": 1797696070.956095,
+"end": 1797696503.732544,
+"n_real": 4,
+"n_ctrl": 0,
+"fit_s": 399.42392206192017
+},
+"58785.2540": {
+"state": "pending",
+"n_trk": 31687
+},
+"60143.6611": {
+"state": "pending",
+"n_trk": 3637
+},
+"53824.1150": {
+"state": "pending",
+"n_trk": 532
+},
+"57013.4186": {
+"state": "pending",
+"n_trk": 2470
+},
+"57397.3163": {
+"state": "done",
+"n_trk": 9324,
+"pid": 67451,
+"start": 1797696392.7791018,
+"end": 1797696446.7191439,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 8.432503938674927
+},
+"61265.8234": {
+"state": "pending",
+"n_trk": 6745
+},
+"58667.1316": {
+"state": "done",
+"n_trk": 5756,
+"pid": 67451,
+"start": 1797696446.724591,
+"end": 1797696552.679683,
+"n_real": 0,
+"n_ctrl": 0,
+"fit_s": 69.08061909675598
+},
+"57042.9492": {
+"state": "pending",
+"n_trk": 20729
+},
+"59375.8657": {
+"state": "pending",
+"n_trk": 6339
+},
+"58076.5198": {
+"state": "pending",
+"n_trk": 8721
+},
+"60940.9870": {
+"state": "pending",
+"n_trk": 23765
+},
+"57190.6022": {
+"state": "pending",
+"n_trk": 4391
+},
+"54828.1551": {
+"state": "pending",
+"n_trk": 1094
+},
+"53765.0539": {
+"state": "pending",
+"n_trk": 1324
+},
+"59051.0293": {
+"state": "pending",
+"n_trk": 4933
+},
+"58696.6622": {
+"state": "pending",
+"n_trk": 8709
+},
+"61059.1093": {
+"state": "pending",
+"n_trk": 11362
+},
+"58962.4375": {
+"state": "pending",
+"n_trk": 11126
+},
+"58371.8257": {
+"state": "pending",
+"n_trk": 3142
+},
+"54001.2986": {
+"state": "pending",
+"n_trk": 1857
+},
+"54710.0327": {
+"state": "pending",
+"n_trk": 1191
+},
+"58489.9481": {
+"state": "pending",
+"n_trk": 13896
+},
+"55655.0116": {
+"state": "pending",
+"n_trk": 2002
+},
+"58755.7234": {
+"state": "pending",
+"n_trk": 26940
+},
+"57367.7857": {
+"state": "pending",
+"n_trk": 8504
+},
+"53587.8703": {
+"state": "pending",
+"n_trk": 1514
+},
+"55271.1139": {
+"state": "pending",
+"n_trk": 1137
+},
+"55093.9304": {
+"state": "pending",
+"n_trk": 3184
+},
+"56954.3575": {
+"state": "pending",
+"n_trk": 5224
+},
+"55832.1951": {
+"state": "pending",
+"n_trk": 3814
+},
+"57544.9692": {
+"state": "pending",
+"n_trk": 8270
+},
+"58194.6422": {
+"state": "pending",
+"n_trk": 8230
+},
+"57072.4798": {
+"state": "pending",
+"n_trk": 5842
+},
+"59316.8046": {
+"state": "pending",
+"n_trk": 17251
+},
+"53853.6456": {
+"state": "pending",
+"n_trk": 1940
+},
+"55891.2563": {
+"state": "pending",
+"n_trk": 3189
+},
+"52908.6668": {
+"state": "pending",
+"n_trk": 760
+},
+"56777.1739": {
+"state": "pending",
+"n_trk": 33860
+},
+"54473.7880": {
+"state": "pending",
+"n_trk": 2066
+},
+"56245.6233": {
+"state": "pending",
+"n_trk": 3068
+},
+"55064.3998": {
+"state": "pending",
+"n_trk": 677
+},
+"54503.3186": {
+"state": "pending",
+"n_trk": 1460
+},
+"59139.6210": {
+"state": "pending",
+"n_trk": 20320
+},
+"60734.2728": {
+"state": "pending",
+"n_trk": 14979
+},
+"57308.7245": {
+"state": "pending",
+"n_trk": 17931
+},
+"53351.6256": {
+"state": "pending",
+"n_trk": 527
+},
+"57987.9281": {
+"state": "pending",
+"n_trk": 11258
+},
+"56452.3374": {
+"state": "pending",
+"n_trk": 1212
+},
+"54621.4409": {
+"state": "pending",
+"n_trk": 561
+},
+"56097.9704": {
+"state": "pending",
+"n_trk": 1083
+},
+"54798.6245": {
+"state": "pending",
+"n_trk": 1980
+},
+"59759.7634": {
+"state": "pending",
+"n_trk": 2652
+},
+"55330.1751": {
+"state": "pending",
+"n_trk": 592
+},
+"59198.6822": {
+"state": "pending",
+"n_trk": 8188
+},
+"60055.0693": {
+"state": "pending",
+"n_trk": 5328
+},
+"54532.8492": {
+"state": "pending",
+"n_trk": 1979
+},
+"58342.2951": {
+"state": "pending",
+"n_trk": 18929
+},
+"60763.8034": {
+"state": "pending",
+"n_trk": 11616
+},
+"53883.1762": {
+"state": "pending",
+"n_trk": 670
+},
+"57899.3363": {
+"state": "pending",
+"n_trk": 2894
+},
+"52790.5444": {
+"state": "pending",
+"n_trk": 1598
+},
+"54208.0127": {
+"state": "pending",
+"n_trk": 1824
+},
+"61383.9458": {
+"state": "pending",
+"n_trk": 12241
+},
+"60025.5387": {
+"state": "pending",
+"n_trk": 11288
+},
+"54414.7268": {
+"state": "pending",
+"n_trk": 3406
+},
+"56068.4398": {
+"state": "pending",
+"n_trk": 1715
+},
+"60438.9669": {
+"state": "pending",
+"n_trk": 7491
+},
+"57722.1528": {
+"state": "pending",
+"n_trk": 3300
+},
+"58873.8457": {
+"state": "pending",
+"n_trk": 14932
+},
+"56334.2151": {
+"state": "pending",
+"n_trk": 3436
+},
+"57338.2551": {
+"state": "pending",
+"n_trk": 6541
+},
+"56275.1539": {
+"state": "pending",
+"n_trk": 1834
+},
+"55477.8280": {
+"state": "pending",
+"n_trk": 3114
+},
+"59080.5599": {
+"state": "pending",
+"n_trk": 15420
+},
+"61295.3540": {
+"state": "pending",
+"n_trk": 13012
+},
+"59287.2740": {
+"state": "pending",
+"n_trk": 4252
+},
+"58991.9681": {
+"state": "pending",
+"n_trk": 6833
+},
+"58401.3563": {
+"state": "pending",
+"n_trk": 5976
+},
+"59464.4575": {
+"state": "pending",
+"n_trk": 20908
+},
+"60409.4364": {
+"state": "pending",
+"n_trk": 5003
+},
+"61206.7623": {
+"state": "pending",
+"n_trk": 2617
+},
+"58283.2340": {
+"state": "pending",
+"n_trk": 5036
+},
+"58106.0504": {
+"state": "pending",
+"n_trk": 5913
+},
+"54739.5633": {
+"state": "pending",
+"n_trk": 3132
+},
+"56865.7657": {
+"state": "pending",
+"n_trk": 4463
+},
+"55507.3586": {
+"state": "pending",
+"n_trk": 3590
+},
+"57633.5610": {
+"state": "pending",
+"n_trk": 14436
+},
+"60232.2528": {
+"state": "pending",
+"n_trk": 27148
+},
+"59966.4775": {
+"state": "pending",
+"n_trk": 10420
+},
+"53705.9927": {
+"state": "pending",
+"n_trk": 2164
+},
+"53440.2174": {
+"state": "pending",
+"n_trk": 2105
+},
+"56186.5621": {
+"state": "pending",
+"n_trk": 1734
+},
+"60498.0281": {
+"state": "pending",
+"n_trk": 4882
+},
+"61029.5787": {
+"state": "pending",
+"n_trk": 17357
+},
+"57515.4386": {
+"state": "pending",
+"n_trk": 12528
+},
+"59996.0081": {
+"state": "pending",
+"n_trk": 2318
+},
+"60261.7834": {
+"state": "pending",
+"n_trk": 15553
+},
+"56540.9292": {
+"state": "pending",
+"n_trk": 5736
+},
+"55536.8892": {
+"state": "pending",
+"n_trk": 2207
+},
+"59641.6410": {
+"state": "pending",
+"n_trk": 9585
+},
+"54148.9515": {
+"state": "pending",
+"n_trk": 6194
+},
+"58430.8869": {
+"state": "pending",
+"n_trk": 6488
+},
+"58519.4787": {
+"state": "pending",
+"n_trk": 8222
+},
+"53971.7680": {
+"state": "pending",
+"n_trk": 1854
+},
+"55300.6445": {
+"state": "pending",
+"n_trk": 3570
+},
+"61236.2928": {
+"state": "pending",
+"n_trk": 3066
+},
+"60704.7422": {
+"state": "pending",
+"n_trk": 8841
+},
+"54385.1962": {
+"state": "pending",
+"n_trk": 4820
+},
+"57102.0104": {
+"state": "pending",
+"n_trk": 22558
+},
+"58637.6010": {
+"state": "pending",
+"n_trk": 8138
+},
+"60557.0893": {
+"state": "pending",
+"n_trk": 25009
+},
+"57456.3775": {
+"state": "pending",
+"n_trk": 18106
+},
+"55625.4810": {
+"state": "pending",
+"n_trk": 1439
+},
+"59789.2940": {
+"state": "pending",
+"n_trk": 9031
+},
+"54089.8903": {
+"state": "pending",
+"n_trk": 10976
+},
+"56688.5822": {
+"state": "pending",
+"n_trk": 1974
+},
+"57958.3975": {
+"state": "pending",
+"n_trk": 11121
+},
+"53646.9315": {
+"state": "pending",
+"n_trk": 1494
+},
+"56216.0927": {
+"state": "pending",
+"n_trk": 5732
+},
+"59877.8858": {
+"state": "pending",
+"n_trk": 21229
+},
+"60881.9258": {
+"state": "pending",
+"n_trk": 7561
+},
+"56718.1127": {
+"state": "pending",
+"n_trk": 3534
+},
+"53056.3197": {
+"state": "pending",
+"n_trk": 1581
+},
+"55241.5833": {
+"state": "pending",
+"n_trk": 1151
+},
+"56806.7045": {
+"state": "pending",
+"n_trk": 3137
+},
+"59434.9269": {
+"state": "pending",
+"n_trk": 15692
+},
+"58932.9069": {
+"state": "pending",
+"n_trk": 2519
+},
+"60970.5175": {
+"state": "pending",
+"n_trk": 13630
+},
+"54178.4821": {
+"state": "pending",
+"n_trk": 9598
+},
+"58460.4175": {
+"state": "pending",
+"n_trk": 4122
+},
+"55566.4198": {
+"state": "pending",
+"n_trk": 930
+},
+"60675.2117": {
+"state": "pending",
+"n_trk": 12472
+},
+"61088.6399": {
+"state": "pending",
+"n_trk": 8875
+},
+"53558.3397": {
+"state": "pending",
+"n_trk": 679
+},
+"52879.1362": {
+"state": "pending",
+"n_trk": 3848
+},
+"55182.5221": {
+"state": "pending",
+"n_trk": 658
+},
+"60291.3140": {
+"state": "pending",
+"n_trk": 13918
+},
+"59553.0493": {
+"state": "pending",
+"n_trk": 10645
+},
+"58549.0093": {
+"state": "pending",
+"n_trk": 5956
+},
+"59405.3963": {
+"state": "pending",
+"n_trk": 6463
+},
+"56481.8680": {
+"state": "pending",
+"n_trk": 2638
+},
+"57249.6633": {
+"state": "pending",
+"n_trk": 8660
+},
+"59346.3352": {
+"state": "pending",
+"n_trk": 9326
+},
+"55714.0727": {
+"state": "pending",
+"n_trk": 840
+},
+"59169.1516": {
+"state": "pending",
+"n_trk": 5301
+},
+"59110.0904": {
+"state": "pending",
+"n_trk": 21398
+},
+"59228.2128": {
+"state": "pending",
+"n_trk": 3917
+},
+"59907.4163": {
+"state": "pending",
+"n_trk": 13878
+},
+"54887.2162": {
+"state": "pending",
+"n_trk": 1572
+},
+"55861.7257": {
+"state": "pending",
+"n_trk": 5854
+},
+"55950.3174": {
+"state": "pending",
+"n_trk": 2235
+},
+"53499.2786": {
+"state": "pending",
+"n_trk": 801
+},
+"58224.1728": {
+"state": "pending",
+"n_trk": 3946
+},
+"56422.8069": {
+"state": "pending",
+"n_trk": 3222
+},
+"61324.8846": {
+"state": "pending",
+"n_trk": 11311
+},
+"57692.6222": {
+"state": "pending",
+"n_trk": 5632
+},
+"60350.3752": {
+"state": "pending",
+"n_trk": 10701
+},
+"54591.9104": {
+"state": "pending",
+"n_trk": 809
+},
+"60822.8646": {
+"state": "pending",
+"n_trk": 4524
+},
+"52967.7280": {
+"state": "pending",
+"n_trk": 3429
+},
+"57840.2751": {
+"state": "pending",
+"n_trk": 13861
+},
+"60616.1505": {
+"state": "pending",
+"n_trk": 15633
+},
+"55920.7869": {
+"state": "pending",
+"n_trk": 1079
+},
+"52938.1974": {
+"state": "pending",
+"n_trk": 3852
+},
+"58608.0704": {
+"state": "pending",
+"n_trk": 9546
+},
+"54030.8292": {
+"state": "pending",
+"n_trk": 2140
+},
+"57485.9081": {
+"state": "pending",
+"n_trk": 26798
+},
+"57928.8669": {
+"state": "pending",
+"n_trk": 3081
+},
+"54119.4209": {
+"state": "pending",
+"n_trk": 10109
+},
+"60084.5999": {
+"state": "pending",
+"n_trk": 8721
+},
+"55212.0527": {
+"state": "pending",
+"n_trk": 698
+},
+"56599.9904": {
+"state": "pending",
+"n_trk": 5879
+},
+"53292.5644": {
+"state": "pending",
+"n_trk": 2023
+},
+"59257.7434": {
+"state": "pending",
+"n_trk": 12608
+},
+"58903.3763": {
+"state": "pending",
+"n_trk": 4302
+},
+"53735.5233": {
+"state": "pending",
+"n_trk": 1052
+},
+"57869.8057": {
+"state": "pending",
+"n_trk": 6208
+},
+"53203.9727": {
+"state": "pending",
+"n_trk": 1420
+},
+"56659.0516": {
+"state": "pending",
+"n_trk": 2452
+},
+"53617.4009": {
+"state": "pending",
+"n_trk": 722
+},
+"58578.5398": {
+"state": "pending",
+"n_trk": 25268
+},
+"55979.8480": {
+"state": "pending",
+"n_trk": 2045
+},
+"59818.8246": {
+"state": "pending",
+"n_trk": 22784
+},
+"57131.5410": {
+"state": "pending",
+"n_trk": 22421
+},
+"57663.0916": {
+"state": "pending",
+"n_trk": 6426
+},
+"57161.0716": {
+"state": "pending",
+"n_trk": 21561
+},
+"56629.5210": {
+"state": "pending",
+"n_trk": 3975
+},
+"53794.5845": {
+"state": "pending",
+"n_trk": 1264
+},
+"59582.5799": {
+"state": "pending",
+"n_trk": 3522
+},
+"61000.0481": {
+"state": "pending",
+"n_trk": 17681
+},
+"57781.2139": {
+"state": "pending",
+"n_trk": 18521
+},
+"58844.3151": {
+"state": "pending",
+"n_trk": 6245
+},
+"53263.0339": {
+"state": "pending",
+"n_trk": 751
+},
+"61354.4152": {
+"state": "pending",
+"n_trk": 17377
+},
+"56570.4598": {
+"state": "pending",
+"n_trk": 5893
+},
+"57751.6834": {
+"state": "pending",
+"n_trk": 5423
+},
+"60320.8446": {
+"state": "pending",
+"n_trk": 9762
+},
+"55802.6645": {
+"state": "pending",
+"n_trk": 1990
+},
+"60173.1916": {
+"state": "pending",
+"n_trk": 11830
+},
+"52731.4833": {
+"state": "pending",
+"n_trk": 1595
+},
+"59021.4987": {
+"state": "pending",
+"n_trk": 4666
+},
+"55448.2974": {
+"state": "pending",
+"n_trk": 3306
+},
+"54946.2774": {
+"state": "pending",
+"n_trk": 1278
+},
+"58017.4587": {
+"state": "pending",
+"n_trk": 22787
+},
+"59936.9469": {
+"state": "pending",
+"n_trk": 5479
+},
+"56895.2963": {
+"state": "pending",
+"n_trk": 7711
+},
+"59671.1716": {
+"state": "pending",
+"n_trk": 7064
+},
+"55123.4610": {
+"state": "pending",
+"n_trk": 2066
+},
+"60114.1305": {
+"state": "pending",
+"n_trk": 3180
+},
+"60202.7222": {
+"state": "pending",
+"n_trk": 25346
+},
+"59523.5187": {
+"state": "pending",
+"n_trk": 24097
+},
+"56836.2351": {
+"state": "pending",
+"n_trk": 3099
+},
+"60852.3952": {
+"state": "pending",
+"n_trk": 3317
+},
+"57279.1939": {
+"state": "pending",
+"n_trk": 12631
+},
+"54562.3798": {
+"state": "pending",
+"n_trk": 1642
+},
+"57426.8469": {
+"state": "pending",
+"n_trk": 9228
+},
+"54857.6857": {
+"state": "pending",
+"n_trk": 1480
+},
+"59612.1105": {
+"state": "pending",
+"n_trk": 14035
+},
+"57220.1328": {
+"state": "pending",
+"n_trk": 12376
+},
+"56924.8269": {
+"state": "pending",
+"n_trk": 12306
+},
+"58312.7645": {
+"state": "pending",
+"n_trk": 3876
+},
+"59848.3552": {
+"state": "pending",
+"n_trk": 23158
+},
+"53322.0950": {
+"state": "pending",
+"n_trk": 1465
+},
+"60911.4564": {
+"state": "pending",
+"n_trk": 10047
+},
+"54355.6656": {
+"state": "pending",
+"n_trk": 2929
+},
+"53233.5033": {
+"state": "pending",
+"n_trk": 2964
+},
+"58165.1116": {
+"state": "pending",
+"n_trk": 3879
+},
+"54444.2574": {
+"state": "pending",
+"n_trk": 1503
+},
+"55152.9915": {
+"state": "pending",
+"n_trk": 2408
+},
+"56304.6845": {
+"state": "pending",
+"n_trk": 2678
+},
+"55595.9504": {
+"state": "pending",
+"n_trk": 8278
+},
+"59700.7022": {
+"state": "pending",
+"n_trk": 3020
+},
+"54060.3598": {
+"state": "pending",
+"n_trk": 2265
+},
+"58135.5810": {
+"state": "pending",
+"n_trk": 11841
+},
+"57604.0304": {
+"state": "pending",
+"n_trk": 13280
+},
+"61118.1705": {
+"state": "pending",
+"n_trk": 10376
+},
+"60527.5587": {
+"state": "pending",
+"n_trk": 6230
+},
+"58726.1928": {
+"state": "pending",
+"n_trk": 27321
+},
+"59730.2328": {
+"state": "pending",
+"n_trk": 11443
+},
+"60586.6199": {
+"state": "pending",
+"n_trk": 19913
+},
+"54769.0939": {
+"state": "pending",
+"n_trk": 3171
+},
+"60379.9058": {
+"state": "pending",
+"n_trk": 6849
+},
+"56009.3786": {
+"state": "pending",
+"n_trk": 2260
+},
+"58253.7034": {
+"state": "pending",
+"n_trk": 1486
+},
+"55684.5421": {
+"state": "pending",
+"n_trk": 1148
+},
+"57810.7445": {
+"state": "pending",
+"n_trk": 13301
+},
+"54650.9715": {
+"state": "pending",
+"n_trk": 1271
+},
+"56363.7457": {
+"state": "pending",
+"n_trk": 4081
+},
+"54916.7468": {
+"state": "pending",
+"n_trk": 933
+},
+"56157.0316": {
+"state": "pending",
+"n_trk": 2622
+},
+"53469.7480": {
+"state": "pending",
+"n_trk": 1036
+},
+"58046.9892": {
+"state": "pending",
+"n_trk": 7991
+},
+"61147.7011": {
+"state": "pending",
+"n_trk": 5001
+}
+},
+"created": 1797694141.87209
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "run": "mb_v1",
+  "windows": 10,
+  "tracklets": 66001,
+  "tracklets_used": 66001,
+  "real": 160,
+  "control": 0,
+  "real_fits": 561,
+  "control_fits": 51,
+  "fit_cpu_h": 0.08378264155652788,
+  "unusual_real": 3,
+  "unusual_ctrl": 0,
+  "cand_real": 0,
+  "cand_ctrl": 0,
+  "vetted_windows": 10
+ },
+ {
+  "run": "trkA_v1",
+  "windows": 17,
+  "tracklets": 125487,
+  "tracklets_used": 12491,
+  "real": 12,
+  "control": 0,
+  "real_fits": 1140,
+  "control_fits": 526,
+  "fit_cpu_h": 0.7992754314343135,
+  "unusual_real": 3,
+  "unusual_ctrl": 0,
+  "cand_real": 0,
+  "cand_ctrl": 0,
+  "vetted_windows": 17
+ },
+ {
+  "run": "trkB_v1",
+  "windows": 10,
+  "tracklets": 60600,
+  "tracklets_used": 60600,
+  "real": 24,
+  "control": 0,
+  "real_fits": 670,
+  "control_fits": 38,
+  "fit_cpu_h": 0.13561766220463647,
+  "unusual_real": 1,
+  "unusual_ctrl": 0,
+  "cand_real": 0,
+  "cand_ctrl": 0,
+  "vetted_windows": 10
+ }
+]
