@@ -47,13 +47,14 @@ for name, (x0, v0) in cases.items():
     K = {'obs': np.array(['F51'] * 4), 't1': t[::3], 't2': t[2::3], 'u1': u[::3], 'u2': u[2::3], 'o1': O[::3], 'o2': O[2::3]}
     r0 = np.linalg.norm(x0); rdot = np.dot(x0, v0) / r0
     X, V, ok = H.states_at(K, r0, rdot, tref)
-    spread = np.linalg.norm(X - X.mean(0), axis=1).max()
+    P6 = np.hstack([X, H.DT_V * V])
+    spread = np.linalg.norm(P6 - P6.mean(0), axis=1).max()           # same metric as the clustering
     links = H.link(K, r0, rdot, tref, eps=max(2 * spread, 1e-4))
     st0 = np.r_[X[ok].mean(0), V[ok].mean(0)]
     f, keep = F.prune_fit(st0, tref, t, O, u, trk, H.night_of(t, np.array(['F51'] * len(t))))
     el = elements(f['state'][None, :3], f['state'][None, 3:]) if f else {}
     eltrue = elements(x0[None], v0[None])
-    good = bool(links) and f is not None and f['rms'] < 0.3 and keep.all()
+    good = bool(links) and f is not None and f.get('accepted') and f['rms'] < 0.3 and keep.all()
     ok_all &= good
     print(f"{name:13s} r={r0:7.1f} spread@tref={spread:.2e} au links={len(links)} rms={f['rms'] if f else None:.3f}\" "
           f"e_fit={el.get('e', [np.nan])[0]:.3f} e_true={eltrue['e'][0]:.3f} i_fit={el.get('i', [np.nan])[0]:.1f} "

@@ -87,10 +87,13 @@ def observer_helio(mjd_utc, obs, sx=None, sy=None, sz=None):
 # ------------------------------------------------------------------ universal-variable two-body propagation
 def _stumpff(z):
     c2 = np.empty_like(z); c3 = np.empty_like(z)
-    p = z > 1e-6; n = z < -1e-6; s = ~(p | n)
+    s = np.abs(z) < 0.1                     # series (error < 1e-16 for |z| < 0.1): the common short-arc case
+    zs = z[s]
+    c2[s] = 0.5 - zs / 24 + zs ** 2 / 720 - zs ** 3 / 40320 + zs ** 4 / 3628800 - zs ** 5 / 479001600
+    c3[s] = 1 / 6 - zs / 120 + zs ** 2 / 5040 - zs ** 3 / 362880 + zs ** 4 / 39916800 - zs ** 5 / 6227020800
+    p = (z >= 0.1); n = (z <= -0.1)
     sz = np.sqrt(z[p]); c2[p] = (1 - np.cos(sz)) / z[p]; c3[p] = (sz - np.sin(sz)) / sz ** 3
     sz = np.sqrt(-z[n]); c2[n] = (np.cosh(sz) - 1) / -z[n]; c3[n] = (np.sinh(sz) - sz) / (-z[n]) ** 1.5
-    c2[s] = 1 / 2 - z[s] / 24; c3[s] = 1 / 6 - z[s] / 120
     return c2, c3
 
 
@@ -101,6 +104,10 @@ def propagate(r0, v0, dt, mu=GM, iters=50):
     alpha = 2 / rn - np.einsum('ij,ij->i', v0, v0) / mu
     sm = np.sqrt(mu)
     chi = sm * np.abs(alpha) * dt
+    with np.errstate(all='ignore'):
+        period = np.where(alpha > 0, 2 * np.pi / np.sqrt(mu * np.abs(alpha) ** 3), np.inf)
+    short = np.abs(dt) < 0.1 * np.minimum(period, 1e9)
+    chi_short = sm * dt / rn * (1 - 0.5 * vr * dt / rn)
     hyp = alpha < -1e-12
     with np.errstate(all='ignore'):
         a = 1 / alpha
@@ -108,6 +115,7 @@ def propagate(r0, v0, dt, mu=GM, iters=50):
                   (np.einsum('ij,ij->i', r0, v0) + np.sign(dt) * np.sqrt(-mu * a) * (1 - rn * alpha)) + 1e-300))
     chi = np.where(hyp & np.isfinite(guess_h), guess_h, chi)
     chi = np.where(np.abs(alpha) < 1e-12, sm * dt / rn, chi)
+    chi = np.where(short, chi_short, chi)
     for _ in range(iters):
         z = alpha * chi ** 2
         c2, c3 = _stumpff(z)

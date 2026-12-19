@@ -41,7 +41,9 @@ tracklets whose heliocentric state, under the hypothesis, is in the target regio
 2. Under a hypothesis (r₀, ṙ) at tref, place both endpoints at r(t). That gives a heliocentric position and
    velocity, which is light-time corrected and propagated two-body (universal variables, so it handles
    hyperbolic orbits) to tref.
-3. KD-tree neighbourhoods within ε (au) are candidate links when they cover ≥3 distinct nights.
+3. KD-tree neighbourhoods are candidate links when they cover ≥3 distinct nights. **Changed after reading Holman
+   2018 and Heinze 2022:** the clustering metric includes velocity, d² = |Δx|² + dt²|Δv|² with dt ≈ 5 d, rather than
+   position alone. Proper subsets and duplicate-exposure tracklets are dropped before fitting.
 4. A topocentric, light-time-corrected least-squares orbit fit (`src/orbitfit.py`) is made to all detections.
    It drops the worst tracklet up to 3 times, and accepts the link if rms ≤ 0.6" and the maximum residual is
    ≤ 2".
@@ -49,7 +51,9 @@ tracklets whose heliocentric state, under the hypothesis, is in the target regio
 **Track A: hyperbolic / interstellar.** Windows are lunations (±15 d around new moon), ~280 windows in 2003–2026.
 The grid is r₀ ∈ 0.6–12 au (~40 log steps) × ṙ ∈ ±0.035 au/d (up to ~60 km/s; ~35 steps). **Filter:** keep a
 tracklet state only if its speed is ≥ 0.85 × the local escape speed, a lenient cut chosen because tracklet
-velocities are noisy. Fitted links go through an **unbound test**: Δχ² between the best fit constrained to
+velocities are noisy. Also, first exclude tracklets inside the Holman et al. 2018 main-belt rate box at r = 2.5 au.
+HelioLinC's own ITF run used radial rates within ±4×10⁻⁴ only (Holman 2018 §6.2), so hyperbolic speeds in the ITF
+are, as far as we know, unsearched. Fitted links go through an **unbound test**: Δχ² between the best fit constrained to
 e < 1 and the free fit, with the arc length recorded. A short-arc "e > 1" alone is never a claim; our self-test
 fitted a 300 au circular orbit as e = 43 on a 17-day arc.
 
@@ -243,9 +247,8 @@ and `LOG.md` kept current and regular commits.
 
 - **None strictly required to proceed:** the ITF, MPCORB, SkyBoT, JPL, SSOIS and PS1 are all public with no
   login.
-- Worth having (paywalled or unreadable here):
-  - Holman et al. 2018 AJ 156, 135 final version, for the ~41 k vs >200 k discrepancy; IOP access may be open;
-  - Heinze et al. HelioLinC3D (PASP), for the hypothesis-grid and cluster-radius choices.
+- ~~Holman 2018 AJ and Heinze HelioLinC3D~~: **received from the user 2026-12-19.** They are read and folded into
+  `docs/LITERATURE.md`, and the clustering metric and pre-filters are updated.
 - Optional: an **MPC account / API token** if we later want bulk identification queries beyond public rate
   limits, and for submitting candidate orbits to the MPC as Craig Walton.
 - Optional: **Rubin data-rights status** (only if you hold LSST data rights, through a US/Chile institution or

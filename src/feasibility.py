@@ -123,7 +123,7 @@ def test_B(K, center, half, nsky):
                 tf = time.time()
                 f, keep = F.prune_fit(st0, tref, D['mjd'][ii], D['O'][ii], uu, D['trk'][ii], D['night'][ii])
                 tfit += time.time() - tf
-                if f is None or not (f['ok'] and f['rms'] <= F.RMS_MAX and f['maxres'] <= F.RES_MAX):
+                if f is None or not f.get('accepted'):
                     continue
                 kt = np.unique(D['trk'][ii][keep])
                 if len(np.unique(D['night'][ii][keep])) < H.MIN_NIGHTS:

@@ -16,6 +16,7 @@ from geometry import GM, C_AU_D, propagate
 
 MIN_NIGHTS = 3
 MAX_MEMBERS = 12
+DT_V = 5.0          # days: velocity weight in the clustering metric (Holman et al. 2018)
 
 
 _LON = None
@@ -77,28 +78,49 @@ def states_at(K, r0, rdot, tref):
     return X, W, ok
 
 
-def link(K, r0, rdot, tref, eps, vmax=None):
-    """Candidate links: list of arrays of local tracklet indices (>= MIN_NIGHTS distinct nights)."""
+def drop_subsets(links):
+    """Remove links whose tracklet set is a proper subset of another link (Holman et al. 2018, sec. 5.1)."""
+    sets = sorted((frozenset(L.tolist()) for L in links), key=len, reverse=True)
+    by_elem, keep = {}, []
+    for S in sets:
+        cands = set.intersection(*(set(by_elem.get(e, ())) for e in S)) if all(e in by_elem for e in S) else set()
+        if cands:                     # contained in an already-kept (larger or equal) set
+            continue
+        k = len(keep); keep.append(S)
+        for e in S:
+            by_elem.setdefault(e, []).append(k)
+    return [np.array(sorted(S)) for S in keep]
+
+
+def link(K, r0, rdot, tref, eps, vmax=None, vmin_frac=None, dt_v=DT_V, state_filter=None, drop_sub=False):
+    """Candidate links: arrays of local tracklet indices covering >= MIN_NIGHTS distinct nights.
+
+    Clustering is in position and velocity at tref (Heinze et al. 2022; Holman et al. 2018 eq. 11):
+    d^2 = |dx|^2 + dt_v^2 |dv|^2, with dt_v in days (Holman: dt = 5 d) and eps in au.
+    state_filter(X, V) -> bool mask restricts which tracklet states enter (track-specific filters)."""
     X, V, ok = states_at(K, r0, rdot, tref)
     if vmax is not None:      # drop states faster than allowed (e.g. hyperbolic excess cap)
         ok &= np.linalg.norm(V, axis=1) <= vmax
+    if state_filter is not None:
+        ok &= np.where(ok, state_filter(np.nan_to_num(X), np.nan_to_num(V)), False)
     idx = np.nonzero(ok)[0]
     if len(idx) < MIN_NIGHTS:
         return []
-    tree = cKDTree(X[idx])
+    P = np.hstack([X[idx], dt_v * V[idx]])
+    tree = cKDTree(P)
     nights = night_of(K['t1'], K['obs'])[idx]
     seen, links = set(), []
-    for a, nb in enumerate(tree.query_ball_point(X[idx], eps)):
+    for a, nb in enumerate(tree.query_ball_point(P, eps)):
         if len(nb) < MIN_NIGHTS:
             continue
         nb = np.array(nb)
         if len(np.unique(nights[nb])) < MIN_NIGHTS:
             continue
         if len(nb) > MAX_MEMBERS:          # keep the nearest MAX_MEMBERS to the seed
-            d = np.linalg.norm(X[idx][nb] - X[idx][a], axis=1)
+            d = np.linalg.norm(P[nb] - P[a], axis=1)
             nb = nb[np.argsort(d)[:MAX_MEMBERS]]
         key = frozenset(idx[nb].tolist())
         if key in seen:
             continue
         seen.add(key); links.append(np.array(sorted(key)))
-    return links
+    return drop_subsets(links) if drop_sub else links

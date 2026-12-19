@@ -10,26 +10,31 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geometry import propagate, C_AU_D, elements
 
 AS = np.rad2deg(1) * 3600
-RMS_MAX, RES_MAX = 0.6, 2.0          # arcsec (ITF quantization is 0.004-0.04"; survey errors ~0.1-0.3")
+RMS_MAX, RES_MAX = 1.5, 4.0          # arcsec: hard caps (the per-survey chi^2 test below is the real criterion)
+P_MIN, NRES_MAX = 1e-3, 5.0          # chi^2 p-value floor; max |residual|/sigma
 MAX_NFEV, MAX_DROPS = 120, 3
 
 
-def predict(state, tref, t, O):
-    r0, v0 = state[None, :3], state[None, 3:]
-    n = len(t)
-    R0 = np.repeat(r0, n, 0); V0 = np.repeat(v0, n, 0)
+def emission_times(state, tref, t, O):
+    """Light-time corrected emission times for a trial state (two iterations)."""
+    n = len(t); R0 = np.repeat(state[None, :3], n, 0); V0 = np.repeat(state[None, 3:], n, 0)
     te = t.copy()
-    for _ in range(2):                   # light-time iteration
+    for _ in range(2):
         X, _ = propagate(R0, V0, te - tref)
-        rho = np.linalg.norm(X - O, axis=1)
-        te = t - rho / C_AU_D
-    X, _ = propagate(R0, V0, te - tref)
+        te = t - np.linalg.norm(X - O, axis=1) / C_AU_D
+    return te
+
+
+def predict(state, tref, te, O):
+    """Unit vectors observer->object for fixed emission times te (light-time already applied)."""
+    n = len(te)
+    X, _ = propagate(np.repeat(state[None, :3], n, 0), np.repeat(state[None, 3:], n, 0), te - tref)
     d = X - O
     return d / np.linalg.norm(d, axis=1, keepdims=True)
 
 
-def residuals(state, tref, t, O, u):
-    p = predict(state, tref, t, O)
+def residuals(state, tref, te, O, u):
+    p = predict(state, tref, te, O)
     # tangent-plane residual: component of (u - p) perpendicular to p, as two numbers
     e1 = np.cross(p, np.array([0, 0, 1.0])); e1 /= np.linalg.norm(e1, axis=1, keepdims=True)
     e2 = np.cross(p, e1)
@@ -37,32 +42,57 @@ def residuals(state, tref, t, O, u):
     return np.concatenate([np.einsum('ij,ij->i', diff, e1), np.einsum('ij,ij->i', diff, e2)]) * AS
 
 
-def fit(state0, tref, t, O, u):
+def fit(state0, tref, t, O, u, relight=True):
+    """Light-time is computed from the starting state and held fixed during the solve (the change in emission time
+    from the state update is ~|d rho|/c, i.e. seconds, negligible for arcsec residuals); recomputed once at the end."""
     scale = np.r_[np.full(3, max(np.linalg.norm(state0[:3]), 1) * 1e-3), np.full(3, 1e-4)]
+    te = emission_times(state0, tref, t, O)
     try:
-        res = least_squares(lambda x: residuals(state0 + x * scale, tref, t, O, u), np.zeros(6),
+        res = least_squares(lambda x: residuals(state0 + x * scale, tref, te, O, u), np.zeros(6),
                             method='lm', max_nfev=MAX_NFEV, x_scale=1.0)
+        st = state0 + res.x * scale
+        if relight:
+            te = emission_times(st, tref, t, O)
+            res = least_squares(lambda x: residuals(st + x * scale, tref, te, O, u), np.zeros(6),
+                                method='lm', max_nfev=MAX_NFEV // 4, x_scale=1.0)
+            st = st + res.x * scale
     except Exception:
         return None
-    st = state0 + res.x * scale
-    r = residuals(st, tref, t, O, u)
+    r = residuals(st, tref, emission_times(st, tref, t, O), O, u)
     n = len(t)
     resid = np.hypot(r[:n], r[n:])
     return dict(state=st, rms=float(np.sqrt(np.mean(resid ** 2))), maxres=float(resid.max()), resid=resid,
                 ok=bool(np.isfinite(resid).all()), nfev=res.nfev)
 
 
-def prune_fit(state0, tref, t, O, u, trk, night, min_nights=3):
-    """Fit; while it fails, drop the tracklet with the largest mean residual (keep >= min_nights nights)."""
+def accept(f, sig):
+    """Per-survey noise model: chi^2 = sum(|res_i|^2 / sig_i^2) over 2n coordinates, dof = 2n - 6."""
+    from scipy.stats import chi2 as C2
+    if f is None or not f['ok']:
+        return False, None
+    n = len(f['resid']); dof = max(2 * n - 6, 1)
+    c2 = float(np.sum((f['resid'] / sig) ** 2))
+    p = float(C2.sf(c2, dof))
+    f['chi2'], f['dof'], f['p'] = c2, dof, p
+    ok = (p >= P_MIN) and (np.max(f['resid'] / sig) <= NRES_MAX) and f['rms'] <= RMS_MAX and f['maxres'] <= RES_MAX
+    return ok, p
+
+
+def prune_fit(state0, tref, t, O, u, trk, night, sig=None, min_nights=3):
+    """Fit; while it fails, drop the tracklet with the largest mean normalised residual (keep >= min_nights)."""
+    sig = np.full(len(t), 0.25) if sig is None else np.asarray(sig, float)
     keep = np.ones(len(t), bool); drops = 0
     while True:
         f = fit(state0, tref, t[keep], O[keep], u[keep])
         if f is None:
             return None, keep
-        if f['ok'] and f['rms'] <= RMS_MAX and f['maxres'] <= RES_MAX:
+        ok, _ = accept(f, sig[keep])
+        f['accepted'] = ok
+        if ok:
             return f, keep
         tk = trk[keep]; ut = np.unique(tk)
-        worst = ut[np.argmax([f['resid'][tk == x].mean() for x in ut])]
+        nres = f['resid'] / sig[keep]
+        worst = ut[np.argmax([nres[tk == x].mean() for x in ut])]
         keep[trk == worst] = False; drops += 1
         if drops > MAX_DROPS:
             return f, keep
