@@ -56,3 +56,52 @@
   ordinary objects, **not** ISO candidates. The fit cost is 591 s for this window: the bottleneck.
 - **Decision:** stop at Phase 1 and send the plan to the user for review. No multi-week run has been started.
 - **Paused** at the user's request after Phase 1. No jobs are running.
+
+## 2026-12-19 (afternoon): resumed, Phase 2a
+
+- **The user resumed and supplied PDFs** of Holman et al. 2018 (AJ 156, 135) and Heinze et al. 2022 (BAAS).
+  - **Count discrepancy resolved:** ~41,000 validated clusters of ≥3 arrows plus 227,477 two-arrow clusters;
+    the abstract's ">200,000" counts both.
+  - HelioLinC's ITF run used d = 6×10⁻⁴ rad, dt = 5 d, γ = 0.4 and γ̇ within ±4×10⁻⁴: hyperbolic speeds were
+    not searched.
+  - Both papers cluster in position **and** velocity.
+  - `docs/LITERATURE.md` and `PLAN.md` are updated.
+- **Disk:** 17 GB free at resume, 15 GB at 15:30, falling because of other projects.
+- **Fit speed:** propagation took 91% of the time, at ~17 Newton iterations per call. With a short-arc initial
+  guess, a Stumpff series for |z| < 0.1, and light-time held fixed during each solve (re-derived at the end), the
+  fit is **3.8× faster**. Propagator accuracy is unchanged: 1e-11 au or better against solve_ivp on 7 orbits,
+  including e = 14.9 and close-range cases. The self-test passes.
+- **Clustering:** 6-D, d² = |Δx|² + dt_v²|Δv|².
+  - Global proper-subset removal **lost completeness** (138 → 88 accepted in the position-only baseline), because
+    a failing superset hides its pure subsets. It is now off: candidates are fitted largest first, and tracklets
+    are claimed by accepted links.
+  - Tuning on the 2019-10/11 lunation (`results/tune/`):
+
+    | setting | accepted (real) | accepted (control) | fits |
+    |---|---|---|---|
+    | position-only, ε = 1e-3 | 138 | 0 | 526 |
+    | 6-D, dt_v = 2 d, ε = 2e-3, ṙ step 0.001 (V1n) | **173** | 0 | 498 |
+    | same, ṙ step 0.0005 | 173 | — | — |
+
+    The finer ṙ step gives an identical result. Larger ε (3–4e-3) does worse: big clusters fail.
+- **Unusual short-arc fits** (12 with e > 1 and 6 with i > 90 in V1n): 10 of 12 are **T09 (HSC)-only links at
+  mag 23–26 with implied speeds of 30–537 km/s and rms 0.35–0.56"**. Ordinary T09 links have median rms 0.18"
+  (90th percentile 0.25"). These are most likely **mis-links of faint HSC tracklets** that only an extreme
+  trajectory can join.
+  - **Decision:** accept links by a per-observatory noise model. σ per site is the median linear-fit rms of
+    n ≥ 3 tracklets (`results/sigma_obs_2026-12-19.json`): F51 0.17", W84 0.11", T09 0.17", G96 0.49",
+    X05 0.10". The test is χ² p ≥ 1e-3 and max |res|/σ ≤ 5.
+  - Result (V1s): 163 real / 0 control; unusual short-arc fits fall to 1 with e > 1 and 0 retrograde.
+- **Significance test for unusual orbits (`src/vet.py`).** Two failed designs:
+  - a penalty-constrained refit did not converge;
+  - a fixed-r profile had poor seeds.
+
+  The working design: seeds are HelioLinC states of the link's own tracklets over a (r, ṙ) grid; the
+  lowest-χ² seeds on the ordinary side are refined, with the bound case parametrised so the orbit is bound by
+  construction (speed = 0.999 v_esc σ(w)), and light-time re-derived each stage. On ordinary links it returns
+  Δχ² = 0.0 as it should. On the V1n unusual links the best bound fits sit at the parabolic limit with large Δχ²,
+  i.e. no bound orbit fits: consistent with mis-links, **not** evidence for ISOs. Hence Track A needs the
+  per-survey χ² acceptance, a speed-plausibility cap and a hold-out test before anything is called a candidate.
+- **Runner:** `src/run.py` (fcntl-locked JSON ledger, multi-process workers, stale-pid reclaim, disk guard) and
+  `src/tracks.py` (MB/A/B grids and filters). The MB ledger has 268 windows with ≥500 tracklets (2003–2026),
+  in a fixed shuffled order. First run: 10 windows, 5 workers.
