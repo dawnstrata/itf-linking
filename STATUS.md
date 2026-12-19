@@ -1,7 +1,7 @@
 # STATUS: overwritten at each milestone
 
 **Updated:** 2026-12-19 08:45 GMT
-**Phase:** 1 complete. Waiting for the user's review of `PLAN.md`.
+**Phase:** 1 complete. **Paused by the user (2026-12-19).** Wait for an explicit go-ahead before Phase 2a.
 
 ## Running jobs
 None. All jobs have finished; there are no PIDs to track.

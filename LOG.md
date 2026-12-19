@@ -55,3 +55,4 @@
   linkages of unknown objects. **7 have short-arc e > 1** (q 1.1–1.8 au). We read these as degenerate fits of
   ordinary objects, **not** ISO candidates. The fit cost is 591 s for this window: the bottleneck.
 - **Decision:** stop at Phase 1 and send the plan to the user for review. No multi-week run has been started.
+- **Paused** at the user's request after Phase 1. No jobs are running.
