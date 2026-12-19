@@ -4,6 +4,7 @@ usage:
   python src/run.py init  <run> <track> [--first MJD] [--last MJD] [--min-trk N]   # build the window ledger
   python src/run.py work  <run> [--workers N] [--hours H] [--windows K]           # process pending windows
   python src/run.py status <run>
+  python src/run.py stop <run>        # kills ledger-recorded workers + parent (never pkill the parent alone)
 
 Layout: runs/<run>/config.json, runs/<run>/ledger.json, runs/<run>/win_<center>.json (one per finished window).
 Ledger states: pending -> running (pid, host, start) -> done | failed (tries). A 'running' entry whose pid is dead
@@ -18,6 +19,7 @@ from tracks import TRACKS
 SYNODIC = 29.530588853
 NEW_MOON_REF = 51550.2597          # 2000-01-06 18:14 UTC (new moon)
 MIN_FREE_GB, MAX_TRIES = 5.0, 3
+CODE = None
 
 
 def log(*a):
@@ -96,6 +98,9 @@ def init(run, track, first, last, min_trk):
 
 
 def process_window(run, key):
+    global CODE
+    if CODE is None:
+        CODE = code_version()
     import heliolinc as H
     from window import load_window, control_detections
     from linkwin import candidates, fit_candidates
@@ -103,9 +108,13 @@ def process_window(run, key):
     cfg = json.load(open(f'runs/{run}/config.json'))
     c = float(key)
     K, D = load_window(c, cfg['half'])
+    n_all = len(K['t1'])
+    if cfg.get('exclude_mba_box'):
+        keep = ~H.mba_box(K); K = {k: v[keep] for k, v in K.items()}
+        m = np.isin(D['trk'], K['trk']); D = {k: v[m] for k, v in D.items()}
     hyps = [(r, rd) for r in cfg['r'] for rd in cfg['rdot']]
     sf = state_filter(cfg.get('filter'))
-    out = dict(center=c, n_trk=len(K['t1']), track=cfg['track'])
+    out = dict(center=c, n_trk=n_all, n_trk_used=len(K['t1']), track=cfg['track'], code=CODE)
     for label in ('real', 'control'):
         if label == 'real':
             KK, DD = K, D
@@ -120,8 +129,32 @@ def process_window(run, key):
                 fit_s=out['real']['fit_s'] + out['control']['fit_s'])
 
 
-def worker(run, hours, max_windows):
+def _watch_parent(ppid):
+    """Exit this worker if its parent dies (spawned workers do not match 'run.py' in pkill -f, so killing only the
+    parent used to orphan them: LOG.md 2026-12-19)."""
+    import threading
+    def loop():
+        while True:
+            if os.getppid() != ppid:
+                os._exit(3)
+            time.sleep(5)
+    threading.Thread(target=loop, daemon=True).start()
+
+
+def code_version():
+    import subprocess
+    try:
+        h = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(['git', 'status', '--porcelain', 'src'], capture_output=True, text=True).stdout.strip()
+        return h + ('+dirty' if dirty else '')
+    except Exception:
+        return 'unknown'
+
+
+def worker(run, hours, max_windows, ppid=None):
     import warnings; warnings.filterwarnings('ignore')
+    if ppid:
+        _watch_parent(ppid)
     L = Ledger(run); t_end = time.time() + hours * 3600; done = 0
     while time.time() < t_end and (max_windows is None or done < max_windows):
         if shutil.disk_usage('/').free / 1e9 < MIN_FREE_GB:
@@ -141,12 +174,26 @@ def worker(run, hours, max_windows):
 
 def work(run, workers, hours, max_windows):
     per = None if max_windows is None else max(1, int(np.ceil(max_windows / workers)))
-    ps = [mp.Process(target=worker, args=(run, hours, per)) for _ in range(workers)]
+    ps = [mp.Process(target=worker, args=(run, hours, per, os.getpid())) for _ in range(workers)]
     for p in ps:
         p.start(); time.sleep(2)
     for p in ps:
         p.join()
     status(run)
+
+
+def stop(run):
+    """Kill every worker recorded as running in the ledger, and the run's parent processes."""
+    import signal, subprocess
+    L = Ledger(run).read()
+    pids = {w['pid'] for w in L['windows'].values() if w['state'] == 'running' and w.get('pid')}
+    for pid in pids:
+        try:
+            os.kill(pid, signal.SIGTERM); log('killed worker', pid)
+        except OSError:
+            pass
+    subprocess.run(['pkill', '-f', f'run.py work {run}'])
+    log('stopped', run, '(running entries are reclaimed by the next work call)')
 
 
 def status(run):
@@ -169,5 +216,7 @@ if __name__ == '__main__':
         init(a.run, a.track, a.first, a.last, a.min_trk)
     elif a.cmd == 'work':
         work(a.run, a.workers, a.hours, a.windows)
+    elif a.cmd == 'stop':
+        stop(a.run)
     elif a.cmd == 'status':
         status(a.run)

@@ -55,7 +55,7 @@ def control_rotate(K, seed=1):
     return K
 
 
-def states_at(K, r0, rdot, tref):
+def states_at(K, r0, rdot, tref, prefilter=None):
     """Heliocentric states at tref for all tracklets under one (r0, rdot) hypothesis; invalid -> nan."""
     out = []
     P, T = [], []
@@ -72,6 +72,8 @@ def states_at(K, r0, rdot, tref):
     V = (P[1] - P[0]) / dt[:, None]
     Pm = 0.5 * (P[0] + P[1]); tm = 0.5 * (T[0] + T[1])
     ok = np.isfinite(Pm).all(1) & np.isfinite(V).all(1) & (dt > 0)
+    if prefilter is not None:          # energy and angular momentum are conserved: filter before propagating
+        ok &= np.where(ok, prefilter(np.nan_to_num(Pm), np.nan_to_num(V)), False)
     X = np.full_like(Pm, np.nan); W = np.full_like(V, np.nan)
     if ok.any():
         X[ok], W[ok] = propagate(Pm[ok], V[ok], tref - tm[ok])
@@ -98,11 +100,9 @@ def link(K, r0, rdot, tref, eps, vmax=None, vmin_frac=None, dt_v=DT_V, state_fil
     Clustering is in position and velocity at tref (Heinze et al. 2022; Holman et al. 2018 eq. 11):
     d^2 = |dx|^2 + dt_v^2 |dv|^2, with dt_v in days (Holman: dt = 5 d) and eps in au.
     state_filter(X, V) -> bool mask restricts which tracklet states enter (track-specific filters)."""
-    X, V, ok = states_at(K, r0, rdot, tref)
+    X, V, ok = states_at(K, r0, rdot, tref, prefilter=state_filter)
     if vmax is not None:      # drop states faster than allowed (e.g. hyperbolic excess cap)
         ok &= np.linalg.norm(V, axis=1) <= vmax
-    if state_filter is not None:
-        ok &= np.where(ok, state_filter(np.nan_to_num(X), np.nan_to_num(V)), False)
     idx = np.nonzero(ok)[0]
     if len(idx) < MIN_NIGHTS:
         return []
@@ -124,3 +124,23 @@ def link(K, r0, rdot, tref, eps, vmax=None, vmin_frac=None, dt_v=DT_V, state_fil
             continue
         seen.add(key); links.append(np.array(sorted(key)))
     return drop_subsets(links) if drop_sub else links
+
+
+MBA_BOX = dict(r=2.5, lon=(-3.5e-3, 5.5e-3), lat=2e-3)   # rad/d; Holman et al. 2018 sec. 4.6 (gamma = 0.4, gdot = 0)
+
+
+def mba_box(K, box=MBA_BOX):
+    """True for tracklets whose heliocentric angular rates at r = 2.5 au (rdot = 0), at their own epoch, fall
+    in the main-belt box of Holman et al. 2018. Used to thin the input of the non-main-belt tracks."""
+    r = box['r']; P = []
+    for k in '12':
+        O, u = K['o' + k], K['u' + k]
+        ou = np.einsum('ij,ij->i', O, u); disc = ou ** 2 - np.einsum('ij,ij->i', O, O) + r * r
+        D = -ou + np.sqrt(np.where(disc > 0, disc, np.nan)); P.append(O + D[:, None] * u)
+    lon = [np.arctan2(p[:, 1], p[:, 0]) for p in P]
+    lat = [np.arcsin(np.clip(p[:, 2] / np.linalg.norm(p, axis=1), -1, 1)) for p in P]
+    dt = K['t2'] - K['t1']
+    with np.errstate(invalid='ignore', divide='ignore'):
+        dlon = ((lon[1] - lon[0] + np.pi) % (2 * np.pi) - np.pi) * np.cos(lat[0]) / dt
+        dlat = (lat[1] - lat[0]) / dt
+    return (dlon > box['lon'][0]) & (dlon < box['lon'][1]) & (np.abs(dlat) < box['lat'])

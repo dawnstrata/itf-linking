@@ -14,7 +14,7 @@ from geometry import elements
 def candidates(K, hyps, tref, eps, dt_v, state_filter=None, drop_sub=False):
     pool = {}
     for (r0, rd) in hyps:
-        X, V, ok = H.states_at(K, r0, rd, tref)
+        X, V, ok = H.states_at(K, r0, rd, tref, prefilter=state_filter)
         for L in H.link(K, r0, rd, tref, eps, dt_v=dt_v, state_filter=state_filter):
             key = frozenset(L.tolist())
             if key not in pool:

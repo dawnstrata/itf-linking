@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use these results or this code, please cite it as below."
+title: "ITF linking: an open search of the MPC Isolated Tracklet File for interstellar, retrograde and very distant objects"
+type: software
+authors:
+  - family-names: Walton
+    given-names: Craig
+    orcid: "https://orcid.org/0000-0003-2659-644X"
+version: "0.1.0-dev"
+date-released: "2026-12-19"
+license: [MIT, CC-BY-4.0]
+repository-code: "https://github.com/dawnstrata/itf-linking"
+abstract: >-
+  A resumable HelioLinC-style linking search of the IAU Minor Planet Center's Isolated Tracklet File, aimed at
+  hyperbolic/interstellar objects, retrograde or captured-looking orbits and slow, very distant (100-1000 au)
+  bodies. Every window is run on the real data and on a night-rotated control; all accepted links, controls,
+  vetting statistics and null results are recorded.
+keywords:
+  - minor planets
+  - linking
+  - HelioLinC
+  - interstellar objects
+  - retrograde orbits
+  - trans-Neptunian objects
+  - Planet Nine
+  - null results
+references:
+  - type: article
+    authors:
+      - family-names: Holman
+        given-names: Matthew J.
+    title: "HelioLinC: A Novel Approach to the Minor Planet Linking Problem"
+    journal: "The Astronomical Journal"
+    volume: 156
+    start: 135
+    year: 2018
+    identifiers:
+      - type: doi
+        value: "10.3847/1538-3881/aad69a"
