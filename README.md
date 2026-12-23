@@ -11,7 +11,10 @@ that were never linked to a known orbit. The tracklets are linked into orbits to
 Every link, real and control, is recorded. Everything is a *candidate* until it is independently recovered, and
 a calibrated null result (for example an upper limit on the interstellar-object density) is a valid outcome.
 
-**Status (2026-12-19): Phase 2a, development and first windows. No candidates.** See `STATUS.md` (live state),
+**Status (2026-12-23): Phase 2b done for the main-belt, unbound and retrograde tracks (268 lunation windows,
+2.01 M tracklets). No interstellar or retrograde candidate survives follow-up** (see
+`results/candidates_review_2026-12-23.json`; the false positives were Jupiter's moon Himalia and two mis-links).
+Completeness (injection) and the distant track are next. See `STATUS.md` (live state),
 `LOG.md` (dated decisions and results) and `PLAN.md` (the full plan).
 
 ## Method in brief

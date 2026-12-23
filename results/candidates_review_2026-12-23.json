@@ -1,0 +1,18 @@
+{
+ "note": "Every link that passed vetrun vets in the Phase 2b MB/A/B runs, with the follow-up verdict. Nothing here is a discovery.",
+ "reviewed": [
+  {"run": "trkB_v1", "window": "61354.4152", "trks": [325744, 325747, 585223], "obs": ["T08", "G96", "R17"],
+   "fit": {"e": 1.40, "i": 178, "vinf_kms": 23},
+   "verdict": "known object: Jupiter satellite Himalia (SkyBoT, 1.0 arcsec at T08 and R17; 0.46 deg from Jupiter)",
+   "action": "added giant-planet proximity flag, per-site sigma in vetting, and a SkyBoT check on every passing link"},
+  {"run": "mb_v1", "window": "58785.2540", "trks": [651714, 866817, 866852], "obs": ["T09"],
+   "fit": {"e": 1.33, "i": 4, "vinf_kms": 13, "dchi2_bound": 66},
+   "verdict": "mis-link (most likely two faint HSC objects, mag 25-26): the only extension tracklet (651712, T09, 2 d earlier) lies 60 arcsec from both the free and the bound prediction and is pruned from the 4-tracklet refit; the sky rate falls from 14.5 to 9.0 arcsec/h in 7 days; no SkyBoT object within 3 arcmin",
+   "extension": "runs/mb_v1/extend_58785.2540.json"},
+  {"run": "mb_v1", "window": "60261.7834", "trks": [560803, 2017119, 2403512], "obs": ["G96", "F52", "O18"],
+   "fit": {"e": 1.73, "i": 49, "vinf_kms": 23, "dchi2_bound": 12372},
+   "verdict": "mis-link: sky motion (32-40 arcsec/h near opposition, mag ~22) is typical of a main-belt asteroid, yet no bound orbit fits (dchi2 = 12,372), so the tracklets are not one object; the first tracklet is poor (linear rms 0.91 arcsec); no extension tracklet within 7 arcmin over +-45 d",
+   "extension": "runs/mb_v1/extend_60261.7834.json"}
+ ],
+ "rule_adopted": "An unusual-orbit link with only 3 tracklets is 'unconfirmed' until an extension tracklet, fitted together with the original ones, gives an accepted orbit that still rejects the bound (or prograde) alternative at dchi2 >= 9."
+}

@@ -160,3 +160,21 @@
   link fails v∞ = 337 km/s). The old vetting is kept as `runs/trkB_v1/vetted_v0_uniform_sigma.json`.
 - Lesson for Tracks A and C: satellites of the giant planets (and Mars's moons) are a known false-positive class
   in the ITF and need their own filter.
+
+## 2026-12-23 (16:30): Phase 2b done for MB/A/B; all passing links followed up
+
+- All 268 windows done for every track, no crashes; disk still 22 GB free. Totals in STATUS.md.
+- **Controls:** 1 accepted control link in 25,657 control fits (MB track: an ordinary e = 0.15 orbit); 0
+  unusual-orbit control links in any track.
+- **Two MB links passed every vet; both are false** (`results/candidates_review_2026-12-23.json`):
+  1. **58785.2540 (T09 only, mag 25–26, e = 1.33, Δχ² = 66).** The new `src/extend.py` found one extension
+     tracklet, 60″ from both the free and the bound prediction, and the 4-tracklet refit prunes it. The sky
+     rate falls 14.5 → 9.0″/h in 7 days: most likely two faint objects joined by a hyperbola.
+  2. **60261.7834 (G96/F52/O18, mag ~22, e = 1.73, Δχ² = 12,372).** Motion is typical of a main-belt asteroid,
+     yet no bound orbit fits, so the tracklets are not one object. The first tracklet is poor (rms 0.91″), and
+     there is no extension within 7′ over ±45 d.
+- **Rule adopted:** a 3-tracklet unusual-orbit link stays "unconfirmed" until an extension tracklet, fitted with
+  the others, still rejects the ordinary orbit at Δχ² ≥ 9. The minimal 3-tracklet link has too little spare
+  constraint for the Δχ² test alone.
+- **Result: no ISO or retrograde candidate in the ITF residue for these tracks.** This is not yet a rate limit:
+  completeness from injection comes next.

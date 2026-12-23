@@ -1,31 +1,21 @@
 # STATUS: overwritten at each milestone
 
-**Updated:** 2026-12-23 12:00 GMT
+**Updated:** 2026-12-23 16:30 GMT
 **Phase:** 2a (development plus first windows). The user said "resume" on 2026-12-19 and supplied the Holman 2018
 and Heinze 2022 PDFs. Phase 2b approved and launched on 2026-12-23.
 
-## Running jobs (Phase 2b, launched 2026-12-23 11:53)
-| run | workers | parent PID | log |
-|---|---|---|---|
-| mb_v1 | 1 | 12885 | `logs/run_mb_v1_2026-12-23.log` |
-| trkA_v1 | 2 | 12887 | `logs/run_trkA_v1_2026-12-23.log` |
-| trkB_v1 | 3 | 12889 | `logs/run_trkB_v1_2026-12-23.log` |
+## Running jobs
+None. **Phase 2b (MB / A / B over all 268 windows) finished on 2026-12-23 at 15:45.**
 
-- Progress: `.venv/bin/python src/run.py status <run>`. Stop: `.venv/bin/python src/run.py stop <run>` (resumable).
-- Fit budget: 3600 s per sample for MB, 1200 s per sample for A and B. When a window hits it, the output records
-  `truncated` and an upper bound on the unfitted candidates, so completeness can be accounted for.
-- Disk guard: workers stop when free space falls below 5 GB. Output is ~20 KB per window.
-- Expected: roughly 1–2 days wall time. Afterwards: `src/vetrun.py` on each run, then `src/summary.py mb_v1 trkA_v1 trkB_v1`.
+## Phase 2b results (`results/summary.json`, `results/candidates_review_2026-12-23.json`)
+| run | windows | tracklets (used) | accepted real / control | unusual fits real / control | passed vets | after follow-up |
+|---|---|---|---|---|---|---|
+| mb_v1 (main belt) | 268 | 2,014,277 | 5,461 / 1 | 56 / 0 | 2 | 0 (both mis-links) |
+| trkA_v1 (unbound) | 268 | 2,014,277 (174,765 after the MB-rate cut) | 233 / 0 | 19 / 0 | 0 | 0 |
+| trkB_v1 (retrograde) | 268 | 2,014,277 | 2,512 / 0 | 13 / 0 | 1 (Himalia, before the planet flag) | 0 |
 
-## First-window results (2026-12-19; `src/summary.py`, `results/summary.json`)
-| run | windows | tracklets (used) | accepted real / control | unusual fits real / control | vetted candidates |
-|---|---|---|---|---|---|
-| mb_v1 | 10 | 66,001 | 160 / 0 | 3 / 0 | 0 |
-| trkA_v1 (unbound) | 17 | 125,487 (12,491 after the MB-rate cut) | 12 / 0 | 3 / 0 | 0 |
-| trkB_v1 (retrograde) | 10 | 60,600 | 24 / 0 | 1 / 0 | 0 |
-
-Every unusual (e > 1 or i > 90°) fit is consistent with a bound or prograde orbit (Δχ² ≤ 2.7): **no candidates**. Most
-Track A/B links are ordinary main-belt orbits that pass the loose filters at a wrong (r, ṙ); these are expected.
+Fit CPU: 3.4 + 7.0 + 3.4 h. **No interstellar or retrograde candidate survives.** This is not yet a calibrated
+limit: completeness needs the injection harness.
 
 ## Data and ledger
 - Pinned snapshot `itf_2026-12-19` (raw 129 MB; parquet 178 MB; tracklet table 245 MB).
@@ -37,10 +27,11 @@ Track A/B links are ordinary main-belt orbits that pass the loose filters at a w
 - Disk: **15 GB free** (falling because of other projects); this project uses ~1.0 GB.
 
 ## Next steps
-1. Let the Phase 2b runs finish; then vet, summarise, commit and push.
-2. Known-object check of the Track A/B links (SkyBoT/MPCORB, streamed).
-3. Injection harness (synthetic ISOs, retrograde objects and TNOs in real windows), for completeness and rate limits.
-4. Track C (distant, season windows): design and build.
+1. **Injection harness:** synthetic ISOs, retrograde objects and TNOs injected into real windows and run through
+   the same pipeline, so the Phase 2b null becomes completeness and rate limits.
+2. Known-object match of all accepted links (MPCORB / SkyBoT, streamed): purity, and what the ITF residue contains.
+3. **Track C** (100–1000 au, season windows): design and build.
+4. Implement the 3-tracklet "unconfirmed until extended" rule in `vetrun.py` (run `extend.py` automatically).
 
 ## Open questions for the user
 1. A **daily ITF snapshot-diff job** for the "linked-out" validation set: OK to download 129 MB per day and keep
