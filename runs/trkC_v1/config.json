@@ -1,0 +1,14 @@
+{
+ "track": "C",
+ "half": 60.0,
+ "step": 30.0,
+ "r": [
+  30.0,
+  1000.0
+ ],
+ "tol0_as": 4.0,
+ "sig_pt_as": 0.3,
+ "arc_min": 7.0,
+ "vslack": 1.2,
+ "pool": "data/derived/distant_pool30_2026-12-19.npy"
+}
