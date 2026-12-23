@@ -28,9 +28,17 @@ def _penalty(state, kind):
     raise ValueError(kind)
 
 
+_W = None   # per-coordinate weights SIGMA / sigma_i, set by significance(); None = uniform SIGMA
+
+
+def _res(state, tref, te, O, u):
+    r = F.residuals(state, tref, te, O, u)
+    return r if _W is None else r * _W
+
+
 def chi2_of(state, tref, t, O, u):
     te = F.emission_times(state, tref, t, O)
-    r = F.residuals(state, tref, te, O, u)
+    r = _res(state, tref, te, O, u)
     return float(np.sum(r ** 2) / SIGMA ** 2)
 
 
@@ -117,14 +125,14 @@ def _refine(st, tref, t, O, u, kind, stages=3):
             if kind == 'bound':
                 p0 = _bound_params(st)
                 sc = np.r_[np.full(3, max(np.linalg.norm(st[:3]), 1) * 1e-3), 1e-2, 1e-2, 0.1]
-                res = least_squares(lambda x: F.residuals(_bound_state(p0 + x * sc), tref, te, O, u),
+                res = least_squares(lambda x: _res(_bound_state(p0 + x * sc), tref, te, O, u),
                                     np.zeros(6), method='trf', max_nfev=600)
                 st = _bound_state(p0 + res.x * sc)
             else:
                 base = st.copy()
                 sc = np.r_[np.full(3, max(np.linalg.norm(st[:3]), 1) * 1e-3), np.full(3, 1e-4)]
-                fun = (lambda x: np.r_[F.residuals(base + x * sc, tref, te, O, u), _penalty(base + x * sc, kind)]) \
-                    if kind else (lambda x: F.residuals(base + x * sc, tref, te, O, u))
+                fun = (lambda x: np.r_[_res(base + x * sc, tref, te, O, u), _penalty(base + x * sc, kind)]) \
+                    if kind else (lambda x: _res(base + x * sc, tref, te, O, u))
                 res = least_squares(fun, np.zeros(6), method='lm', max_nfev=400)
                 st = base + res.x * sc
         except Exception:
@@ -156,8 +164,11 @@ def best_fit(seeds, tref, t, O, u, kind, n_refine=N_REFINE):
     return best
 
 
-def significance(state, tref, t, O, u, kind, Ksub):
-    """dchi2 = best ordinary-side chi2 - best free chi2 (both from tracklet-derived seeds + the link's own fit)."""
+def significance(state, tref, t, O, u, kind, Ksub, sig=None):
+    """dchi2 = best ordinary-side chi2 - best free chi2 (both from tracklet-derived seeds + the link's own fit).
+    sig: per-detection astrometric sigma (arcsec); chi2 = sum(res^2 / sig^2). Default: uniform SIGMA."""
+    global _W
+    _W = None if sig is None else np.tile(SIGMA / np.asarray(sig, float), 2)
     seeds = seeds_from_tracklets(Ksub, tref)
     c2f, stf = best_fit(seeds + [np.asarray(state)], tref, t, O, u, None)
     c2f = min(c2f, chi2_of(state, tref, t, O, u))

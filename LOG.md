@@ -142,3 +142,21 @@
 - CLAUDE.md updated to Phase 2b (the user asked).
 - Launched 1 MB + 2 A + 3 B workers under caffeinate (10 cores, other projects share the load). Disk: 22 GB free;
   the project uses 1.0 GB.
+
+## 2026-12-23 (13:00): Track B complete; first "candidate" was Himalia
+
+- **Track B (retrograde) finished all 268 windows in ~1 h:** 2,512 real / 0 control links; fit CPU 3.4 h.
+- **The first vetted candidate was Jupiter's moon Himalia.** The link joined 3 tracklets of 4 detections each:
+  T08 on 2026-11-08, G96 on 11-12 and R17 on 11-17, RA ~148°, Dec +14°, mag ~16. The short-arc fit gave e = 1.40,
+  i = 178°, v∞ = 23 km/s, with Δχ² of 618 (bound) and 494 (prograde). SkyBoT puts Himalia 1.0″ from the T08 and
+  R17 positions (V = 15.4). Planetary satellites are not identified by the MPC's minor-planet pipeline and stay in
+  the ITF; motion around Jupiter mimics a strange heliocentric orbit over a few days.
+- **Vetting fixes this exposed:**
+  1. The Δχ² test used a uniform 0.25″ σ, while ATLAS sites have σ ≈ 2.3″ (T08) or no estimate (R17). It now
+     uses per-site σ, with 1.0″ for sites without an estimate. Himalia's Δχ² falls to 28 (bound) and 22 (prograde).
+  2. New flag: any detection within 3° of Jupiter, 2° of Saturn, 0.5° of Uranus or Neptune, or 0.2° of Mars.
+  3. Every link that passes is checked with SkyBoT (satellites included); a match within 10″ rejects it.
+- Re-vetted Track B: 13 unusual real fits, **0 candidates** (Himalia is flagged near Jupiter; the e = 306 W84
+  link fails v∞ = 337 km/s). The old vetting is kept as `runs/trkB_v1/vetted_v0_uniform_sigma.json`.
+- Lesson for Tracks A and C: satellites of the giant planets (and Mars's moons) are a known false-positive class
+  in the ITF and need their own filter.
