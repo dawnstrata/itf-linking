@@ -11,6 +11,7 @@ import heliolinc as H
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAG = os.environ.get('ITF_TAG', '2026-12-19')
 MIN_SPAN_H, MAX_RMS = 0.25, 1.0
+INJ = os.environ.get('ITF_INJECT')      # injection-recovery: directory with trk.parquet + det.parquet (src/inject.py)
 _K = None
 
 
@@ -19,6 +20,9 @@ def load_trk(tag=TAG):
     if _K is None:
         parts = sorted(glob.glob(f'{ROOT}/data/derived/trk_{tag}/part_*.parquet'))
         T = pa.concat_tables([pq.read_table(p) for p in parts])
+        if INJ:
+            I = pq.read_table(f'{ROOT}/{INJ}/trk.parquet' if not os.path.isabs(INJ) else f'{INJ}/trk.parquet')
+            T = pa.concat_tables([T, I.select(T.column_names).cast(T.schema)])
         K = {k: T.column(k).to_numpy(zero_copy_only=False) for k in T.column_names}
         for p in ('u1', 'u2', 'o1', 'o2'):
             K[p] = np.stack([K.pop(p + c) for c in 'xyz'], 1)
@@ -35,10 +39,7 @@ def load_window(center, half, tag=TAG):
     K = load_trk(tag)
     idx = np.nonzero(window_mask(K, center, half))[0]
     Kw = {k: v[idx] for k, v in K.items()}
-    cols = ['trk', 'mjd', 'ra', 'dec', 'mag', 'obs', 'note2', 'sx', 'sy', 'sz']
-    tb = pq.read_table(f'{ROOT}/data/derived/itf_{tag}.parquet', columns=cols,
-                       filters=[('mjd', '>', center - half - 1), ('mjd', '<', center + half + 1)])
-    D = {c: tb.column(c).to_numpy(zero_copy_only=False) for c in cols}
+    D = read_dets(center - half - 1, center + half + 1, tag)
     m = np.isin(D['trk'], Kw['trk']); D = {k: v[m] for k, v in D.items()}
     o = np.argsort(D['trk'], kind='stable'); D = {k: v[o] for k, v in D.items()}
     if len(D['mjd']):
@@ -49,6 +50,17 @@ def load_window(center, half, tag=TAG):
     D['night'] = H.night_of(D['mjd'], D['obs'])
     D['sig'] = sigma_of(D['obs'], tag)
     return Kw, D
+
+
+def read_dets(lo, hi, tag=TAG, cols=('trk', 'mjd', 'ra', 'dec', 'mag', 'obs', 'note2', 'sx', 'sy', 'sz')):
+    """Detections with lo < mjd < hi from the ITF parquet (plus injected detections when ITF_INJECT is set)."""
+    cols = list(cols); flt = [('mjd', '>', lo), ('mjd', '<', hi)]
+    tbs = [pq.read_table(f'{ROOT}/data/derived/itf_{tag}.parquet', columns=cols, filters=flt)]
+    if INJ:
+        d = INJ if os.path.isabs(INJ) else f'{ROOT}/{INJ}'
+        tbs.append(pq.read_table(f'{d}/det.parquet', columns=cols, filters=flt).cast(tbs[0].schema))
+    tb = pa.concat_tables(tbs)
+    return {c: tb.column(c).to_numpy(zero_copy_only=False) for c in cols}
 
 
 _SIG = {}

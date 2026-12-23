@@ -115,7 +115,7 @@ def process_window(run, key):
     hyps = [(r, rd) for r in cfg['r'] for rd in cfg['rdot']]
     sf = state_filter(cfg.get('filter'))
     out = dict(center=c, n_trk=n_all, n_trk_used=len(K['t1']), track=cfg['track'], code=CODE)
-    for label in ('real', 'control'):
+    for label in (('real',) if cfg.get('no_control') else ('real', 'control')):
         if label == 'real':
             KK, DD = K, D
         else:
@@ -125,8 +125,9 @@ def process_window(run, key):
         out[label] = dict(link_s=tl, **st, links=acc)
     fn = f'runs/{run}/win_{key}.json'
     json.dump(out, open(fn + '.tmp', 'w')); os.replace(fn + '.tmp', fn)
-    return dict(n_real=len(out['real']['links']), n_ctrl=len(out['control']['links']),
-                fit_s=out['real']['fit_s'] + out['control']['fit_s'])
+    ctrl = out.get('control', dict(links=[], fit_s=0.0))
+    return dict(n_real=len(out['real']['links']), n_ctrl=len(ctrl['links']),
+                fit_s=out['real']['fit_s'] + ctrl['fit_s'])
 
 
 def _watch_parent(ppid):

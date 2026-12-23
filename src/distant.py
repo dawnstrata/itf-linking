@@ -44,9 +44,7 @@ POOL_FN = f'data/derived/distant_pool30_{TAG}.npy'
 
 
 # ----------------------------------------------------------------------------------------------- pool
-def build_pool():
-    from window import load_trk
-    K = load_trk()
+def pool_mask(K):
     span = (K['t2'] - K['t1']) * 24
     base = (K['n'] >= 3) & (span >= 1 / 3) & (np.nan_to_num(K['rms'], nan=9) <= 1.0) & (K['note2'] != 'S')
     sig = np.maximum(np.nan_to_num(K['rms'], nan=0.3), 0.1) / AS * np.sqrt(2.0 / K['n'])
@@ -63,21 +61,25 @@ def build_pool():
             v = np.linalg.norm(P[1] - P[0], axis=1) / dt
             sv = r * sig * np.sqrt(2) / dt
         ok_any |= base & (v <= np.sqrt(2 * GM / r) + 3 * sv)
+    return ok_any
+
+
+def build_pool():
+    from window import load_trk
+    K = load_trk()
+    ok_any = pool_mask(K); dt = K['t2'] - K['t1']
     idx = np.nonzero(ok_any)[0].astype(np.int32)
     np.save(POOL_FN, idx)
     print('pool', len(idx), 'of', len(dt))
 
 
 def load_pool_window(center, half=HALF):
-    from window import load_trk, sigma_of
-    K = load_trk(); idx = np.load(POOL_FN)
+    from window import load_trk, sigma_of, read_dets, INJ
+    K = load_trk(); idx = pool_index(K)
     m = (K['t1'][idx] > center - half) & (K['t2'][idx] < center + half)
     sel = idx[m]
     Kw = {k: v[sel] for k, v in K.items()}
-    cols = ['trk', 'mjd', 'ra', 'dec', 'mag', 'obs', 'note2', 'sx', 'sy', 'sz']
-    tb = pq.read_table(f'data/derived/itf_{TAG}.parquet', columns=cols,
-                       filters=[('mjd', '>', center - half - 1), ('mjd', '<', center + half + 1)])
-    D = {c: tb.column(c).to_numpy(zero_copy_only=False) for c in cols}
+    D = read_dets(center - half - 1, center + half + 1, TAG)
     mm = np.isin(D['trk'], Kw['trk']); D = {k: v[mm] for k, v in D.items()}
     o = np.argsort(D['trk'], kind='stable'); D = {k: v[o] for k, v in D.items()}
     D['O'] = observer_helio(D['mjd'], D['obs'], D['sx'], D['sy'], D['sz']) if len(D['mjd']) else np.zeros((0, 3))
@@ -85,6 +87,22 @@ def load_pool_window(center, half=HALF):
     D['night'] = H.night_of(D['mjd'], D['obs'])
     D['sig'] = sigma_of(D['obs'], TAG)
     return Kw, D
+
+
+_PIDX = None
+
+
+def pool_index(K):
+    """Pool indices into K: the saved real pool, plus injected tracklets that pass the same test."""
+    global _PIDX
+    if _PIDX is None:
+        idx = np.load(POOL_FN)
+        syn = np.nonzero(K['trk'] >= 50_000_000)[0]
+        if len(syn):
+            Ks = {k: v[syn] for k, v in K.items()}
+            idx = np.r_[idx, syn[pool_mask(Ks)]]
+        _PIDX = idx
+    return _PIDX
 
 
 # ----------------------------------------------------------------------------------------------- linking
@@ -291,7 +309,7 @@ def process(run, key):
 
 def init(run):
     from window import load_trk
-    K = load_trk(); idx = np.load(POOL_FN)
+    K = load_trk(); idx = pool_index(K)
     tt = 0.5 * (K['t1'][idx] + K['t2'][idx])
     os.makedirs(f'runs/{run}', exist_ok=True)
     wins = {}
