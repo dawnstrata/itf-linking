@@ -204,3 +204,22 @@
     recovered over another season.
 - **Nothing at 100–1000 au.** This is not a limit until completeness is measured over the real cadence and
   footprint.
+
+## 2026-12-24 (00:30): cross-season linking of the Track C objects
+
+- **`src/xseason.py`.** A single-season arc fixes position, distance and angular rate, but not the radial
+  velocity. So each object gets an orbit family: 25 fixed-ṙ refits over [−v_esc, v_esc], keeping those with
+  χ² p ≥ 1e-3 (0–23 members).
+  - Each family is predicted (topocentric, light-time corrected) onto all 48,289 ITF tracklets slower than
+    8″/h, outside the object's own season.
+  - Tracklets within 300″ of any member are refitted with the original detections, per season group and singly.
+  - **Control:** the same search with the tracklets night-rotated, refitting rotated detections.
+- **Search regions:** 72 chance-level tracklets in real vs 71 in control, so the region count alone means nothing.
+- **Confirmed** (extension kept on ≥ 2 new nights): **2 real vs 0 control.**
+  - **Object 7:** Rubin (X05) 2025-04-28 → 05-04 (mag 23.4–23.9) plus HSC (T09) 2026-02-19 → 04-20 (mag 24);
+    357 d arc; a = 44.6, e = 0.10, i = 6.4°, q = 40.2 au; rms 0.14″, p = 0.67. Two telescopes, two seasons.
+  - **Object 35:** HSC 2014-09-22 → 11-18 plus 2015-10-14 → 11-06 (mag 24.2–25.3); 410 d arc; a = 36.5,
+    e = 0.19, i = 19.4°, q = 29.4 au; rms 0.21″, p = 0.62.
+  - SkyBoT has no catalogued object at either.
+- **Tentative** (one new tracklet): 8 real vs 2 control (object 16: 9 vs 7). These are not significant, and the
+  ≥ 2-night rule stands.

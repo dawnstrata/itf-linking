@@ -1,6 +1,6 @@
 # STATUS: overwritten at each milestone
 
-**Updated:** 2026-12-23 22:30 GMT
+**Updated:** 2026-12-24 00:30 GMT
 **Phase:** 2a (development plus first windows). The user said "resume" on 2026-12-19 and supplied the Holman 2018
 and Heinze 2022 PDFs. Phase 2b approved and launched on 2026-12-23.
 
@@ -37,8 +37,20 @@ limit: completeness needs the injection harness.
 - **Nothing at 100–1000 au.** Not yet a limit: the HSC footprint is small, and Track C completeness over the
   real cadence has not been measured.
 
+## Cross-season linking (2026-12-23; `src/xseason.py`, `results/xseason_2026-12-23.json`)
+- For each of the 36 Track C objects: an orbit family over the unconstrained radial velocity, predicted into
+  every other season against 48,289 slow ITF tracklets (< 8″/h), combined refits, plus the same search with a
+  night-rotated control (including control refits).
+- **2 objects are confirmed over two seasons** (an extension on ≥ 2 new nights; the control gives 0):
+  - **Object 7:** Rubin X05 2025-04/05 (3 nights) + Subaru HSC 2026-02/04 (3 nights); arc 357 d;
+    a = 44.6 au, e = 0.10, i = 6.4°: a classical-belt orbit.
+  - **Object 35:** HSC 2014-09/11 (3 nights) + HSC 2015-10/11 (2 nights); arc 410 d; a = 36.5 au, e = 0.19,
+    i = 19.4°, q = 29.4 au.
+- 8 "tentative" single-tracklet extensions are **not** significant: the control gives 2 (object 16: 9 real vs
+  7 control).
+- None of these is known to SkyBoT.
+
 ## Next steps
-1. Cross-season linking of the 36 Track C objects (same HSC fields revisited in later years) → multi-opposition orbits.
 2. Injection harness for all tracks (completeness, ISO-rate and distant-body limits).
 3. Known-object match of all accepted MB/A/B links (purity, census of the ITF residue).
 4. Implement the 3-tracklet "unconfirmed until extended" rule in `vetrun.py`.
@@ -49,5 +61,5 @@ limit: completeness needs the injection harness.
 2. Do you have an MPC account or token, or LSST data rights? Neither is required.
 3. **CLAUDE.md still says "Phase 1 / waiting"**: an edit to it was blocked by the permission classifier on
    2026-12-19; it needs updating to Phase 2a (with the user's OK).
-3. Reporting the 36 apparently unidentified HSC TNO-distance links to the MPC would need an MPC submission route
+3. Reporting the 36 apparently unidentified TNO-distance links (2 now with two-season orbits) to the MPC would need an MPC submission route
    (account/observatory-code rules) and the user's decision; the observations are HSC's, already in the ITF.
