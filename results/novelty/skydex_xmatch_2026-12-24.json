@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-24",
+ "method": "ITF trksub IDs of all 36 Track C objects (incl. cross-season extensions) searched in the .md pages of 350 Skydex solar-system findings (skydex.org/llms.txt index, 2,227 findings)",
+ "matches": {
+  "obj7": {
+   "skydex": [
+    "mpc-itf-hsc-decam-kbo-links (J. West-Roberts, 2026-12-15: 'tnoa016+3199020', Rubin+Subaru, withheld as probable duplicate of GCT0465)",
+    "gct-archive-407-tnos (G. Cerati, GCT0465)"
+   ],
+   "trksubs": [
+    "3199020",
+    "tnoa016"
+   ]
+  },
+  "obj35": {
+   "skydex": [
+    "subaru-decam-43-h476281 (J. Luo, 2026-12-14: H476281+H496504+H473897+H494812, 409.97 d, possible 4:3 resonance)"
+   ],
+   "trksubs": [
+    "H473897",
+    "H476281",
+    "H494812",
+    "H496504",
+    "H501338"
+   ]
+  },
+  "obj10": {
+   "skydex": [
+    "hsc-coias-itf-0010"
+   ],
+   "trksubs": [
+    "H430117",
+    "H495293",
+    "H495294"
+   ]
+  },
+  "obj3": {
+   "skydex": [
+    "sky-hunt-itf-links-2026-12 (B. Schlichter)"
+   ],
+   "trksubs": [
+    "H263065"
+   ]
+  },
+  "obj8": {
+   "skydex": [
+    "sky-hunt-itf-links-2026-12"
+   ],
+   "trksubs": [
+    "H224084"
+   ]
+  },
+  "obj20": {
+   "skydex": [
+    "sky-hunt-itf-links-2026-12"
+   ],
+   "trksubs": [
+    "H269351",
+    "H273962",
+    "H273967"
+   ]
+  },
+  "obj30": {
+   "skydex": [
+    "sky-hunt-itf-links-2026-12"
+   ],
+   "trksubs": [
+    "H259564"
+   ]
+  },
+  "obj4": {
+   "skydex": [
+    "mpc-isolated-tracklet-links-dec-2026"
+   ],
+   "trksubs": [
+    "H501199"
+   ]
+  }
+ },
+ "unmatched_by_trksub": [
+  0,
+  1,
+  2,
+  5,
+  6,
+  9,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  31,
+  32,
+  33,
+  34
+ ],
+ "note": "Position-only matches not yet checked; trksub matching is a lower bound on overlap."
+}

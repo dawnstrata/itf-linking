@@ -51,12 +51,20 @@ limit: completeness needs the injection harness.
 - None of these is known to SkyBoT. **Checked further on 2026-12-24** (`results/known_object_verdicts_2026-12-24.json`):
   JPL sb_ident fields at every epoch, plus MPC observations of the suspects designated on the same nights
   (2026 DB93, 2025 HK110, 2014 TU85). These are neighbouring TNOs from the same HSC/Rubin campaigns, 214–1,100″
-  away on the same nights. **Neither object matches any catalogued object.**
+  away on the same nights. Neither object matches any catalogued object, **but both are already on Skydex** (object 35 = J. Luo's
+  H476281; object 7 = 'tnoa016+3199020', probable GCT0465), as are 6 more of the 36 (`results/novelty/skydex_xmatch_2026-12-24.json`).
+  Our results are independent blind recoveries, which makes them useful benchmarks.
 
 ## Next steps
 2. Injection harness for all tracks (completeness, ISO-rate and distant-body limits).
 3. Known-object match of all accepted MB/A/B links (purity, census of the ITF residue).
 4. Implement the 3-tracklet "unconfirmed until extended" rule in `vetrun.py`.
+
+## Data-quality warnings from Skydex (others' findings; not yet handled here)
+- MPC 705 (SDSS Stripe 82): ~71% of tracklets in itf.txt.gz are RA-reflected across 0h (skydex.org/mpc-itf-stripe82-ra-reflection).
+- MPC 309 (KiDS/VST): 110,196 records with shifted RA hours, 16,840 silently -165° (skydex.org/mpc-itf-kids-309-ra-hour-overflow).
+- T08 and G96 ITF bugs (skydex.org/mpc309-itf-bug-and-rescued-tnos).
+- Jupiter satellites in the ITF (skydex.org/jupiter-itf-2011-2026), consistent with our Himalia false positive.
 
 ## Open questions for the user
 1. A **daily ITF snapshot-diff job** for the "linked-out" validation set: OK to download 129 MB per day and keep

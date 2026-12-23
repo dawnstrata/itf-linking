@@ -243,3 +243,21 @@
   nights and lying outside the 1° half-width fields.
 - **Credit:** under MPC rules, discovery credit for a new designation would go to the HSC/Rubin observers; our part
   is the identification (linkage). Reporting is the user's decision.
+
+## 2026-12-24 (02:30): Skydex novelty check: both two-season TNOs are already posted by others
+
+- The user asked whether the finding is on Skydex. **Skydex (skydex.org) has many ITF-linking entries by others.** I
+  searched the ITF trksub IDs of all 36 Track C objects in 350 solar-system finding pages:
+  - **object 35** = J. Luo's `subaru-decam-43-h476281` (2026-12-14; same 4 Subaru nights; a ≈ 36.4 au, possible
+    4:3 resonance);
+  - **object 7** = `tnoa016+3199020` in J. West-Roberts's `mpc-itf-hsc-decam-kbo-links` (withheld there as a
+    probable duplicate of GCT0465, G. Cerati);
+  - objects 3, 4, 8, 10, 20 and 30 appear in other ITF-link entries (B. Schlichter, others).
+- **The "match no catalogued object" verdict was right but incomplete. Calling them possibly new was wrong:**
+  Skydex entries are not MPC designations, so MPC/JPL checks cannot see them.
+- **Rule from now on:** before calling anything new, cross-match against `skydex.org/llms.txt` and its finding
+  pages, by trksub ID and by position, in addition to MPC/JPL.
+- **Upside:** 8 of our 36 blind Track C links reproduce independently posted objects. This is the "recover a
+  known benchmark blind" step that Skydex asks for, and it validates the pipeline.
+- **Data-quality issues reported on Skydex** for ITF codes 705, 309, T08 and G96 are listed in STATUS.md; to
+  handle in the pipeline.

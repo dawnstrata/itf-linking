@@ -1,17 +1,25 @@
 {
  "method": "JPL sb_ident (all catalogued objects, current orbits) in a 2x2 deg field at every tracklet epoch; suspects (slow movers designated on the same nights) compared at orbit level (JPL SBDB) and against their actual MPC observations (MPC get-obs API) on the same nights.",
  "objects": {
-  "obj7": {"tracklets": "Rubin X05 2025-04-28/05-02/05-04 + HSC T09 2026-02-19/02-20/04-20",
-           "nearest_catalogued_slow_mover_as": 214,
-           "suspects": {"2026 DB93": "different object: same-night MPC positions 214-495 arcsec away (a=44.3, e=0.25, i=7.4; HSC 2026-02-19..04-20)",
-                         "2025 HK110": "different object: same-night MPC positions 1076-1109 arcsec away (i=29.9)",
-                         "2026 DB88/DK92/DH88": "other HSC-campaign TNOs, 356-1190 arcsec away"},
-           "verdict": "not matched to any catalogued object"},
-  "obj35": {"tracklets": "HSC T09 2014-09-22/10-01/11-18 + 2015-10-14/11-06",
-            "nearest_catalogued_slow_mover_as": 988,
-            "suspects": {"2014 TU85": "different object: same-night MPC positions 988-1038 arcsec away (its MPC record already spans 2014-09-18..2015-11-06)",
-                          "2014 UF224, 2013 QP95": "multi-opposition TNOs, >1400 arcsec away"},
-            "verdict": "not matched to any catalogued object"}
+  "obj7": {
+   "tracklets": "Rubin X05 2025-04-28/05-02/05-04 + HSC T09 2026-02-19/02-20/04-20",
+   "nearest_catalogued_slow_mover_as": 214,
+   "suspects": {
+    "2026 DB93": "different object: same-night MPC positions 214-495 arcsec away (a=44.3, e=0.25, i=7.4; HSC 2026-02-19..04-20)",
+    "2025 HK110": "different object: same-night MPC positions 1076-1109 arcsec away (i=29.9)",
+    "2026 DB88/DK92/DH88": "other HSC-campaign TNOs, 356-1190 arcsec away"
+   },
+   "verdict": "not a catalogued (MPC/JPL) object, but ALREADY ON SKYDEX: 'tnoa016+3199020' in mpc-itf-hsc-decam-kbo-links (J. West-Roberts), probable duplicate of GCT0465 (G. Cerati). Our result is an independent blind recovery."
+  },
+  "obj35": {
+   "tracklets": "HSC T09 2014-09-22/10-01/11-18 + 2015-10-14/11-06",
+   "nearest_catalogued_slow_mover_as": 988,
+   "suspects": {
+    "2014 TU85": "different object: same-night MPC positions 988-1038 arcsec away (its MPC record already spans 2014-09-18..2015-11-06)",
+    "2014 UF224, 2013 QP95": "multi-opposition TNOs, >1400 arcsec away"
+   },
+   "verdict": "not a catalogued (MPC/JPL) object, but ALREADY ON SKYDEX: subaru-decam-43-h476281 (J. Luo, 2026-12-14), same 4 Subaru nights. Our result is an independent blind recovery."
+  }
  },
  "caveat": "A catalogued object with a very poor orbit designated only from other nights could lie outside the 1-deg half-width fields; an object observed on any of these nights would have an accurate ephemeris there and would have been found. Discovery credit for any new designation would go to the HSC/Rubin observers; the linkage is an identification."
 }
