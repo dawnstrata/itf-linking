@@ -102,7 +102,7 @@
   0.035
  ],
  "filter": "unbound",
- "fit_budget_s": 3600,
+ "fit_budget_s": 1200,
  "track": "A",
  "tag": "2026-12-19",
  "exclude_mba_box": true

@@ -14,11 +14,13 @@ Everything is a *candidate* until it is independently recovered. A well-calibrat
 limit, is a valid result.
 
 ## Current phase
-**Phase 1 done (2026-12-19): plan written, feasibility tested. Waiting for the user's OK on `PLAN.md` before
-launching the long runs (Phase 2).**
+**Phase 2b (the user OK'd the full run on 2026-12-23): all 268 lunation windows for the MB, A (unbound) and
+B (retrograde) tracks.** Public repo: github.com/dawnstrata/itf-linking. Track C (distant) is still to build.
+Runs: `src/run.py init|work|status|stop <run>` (ledger in `runs/<run>/`), then `src/vetrun.py <run>` and
+`src/summary.py <runs>`. Stop with `run.py stop <run>`, never by killing only the parent process.
 
 ## Hard constraints
-- Disk: ~21 GB free on 2026-12-19. Stream and bin data and keep derived products small. **Ask before any download
+- Disk: ~22 GB free on 2026-12-23 (shared with other projects). Stream and bin data and keep derived products small. **Ask before any download
   over ~2 GB. Never delete anything without asking the user first and giving sizes.**
 - Credit: Craig Walton, ORCID 0000-0003-2659-644X. Git author: dawnstrata, using the GitHub no-reply email
   (44843735+dawnstrata@users.noreply.github.com).
@@ -28,7 +30,7 @@ launching the long runs (Phase 2).**
 - Use the project-local `.venv` (Python 3.11): `.venv/bin/python`.
 - Be sober in claims. External services (MPC, CDS, IMCCE, JPL) are flaky: retry with backoff.
 - Do not touch `~/Desktop/Science/ancient_families/` (sibling project; no shared code).
-- Publishing progress and nulls to github.com/dawnstrata/itf-linking is approved (same habits as the sibling
+- Publishing progress and nulls to github.com/dawnstrata/itf-linking is approved and live (same habits as the sibling
   repos), once there is a plan and first results.
 
 ## Running rules

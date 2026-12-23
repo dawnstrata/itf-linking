@@ -131,3 +131,14 @@
 - **Cost:** Track A dense windows take ~400–1000 s; one Track B window (57574, 9.7k tracklets) took over 1 h.
   These need caps before Phase 2b.
 - CLAUDE.md was not updated (the edit was blocked by the permission classifier); it is flagged in STATUS.md.
+
+## 2026-12-23: Phase 2b launched (the user approved the full run)
+
+- The straggler Track B window 57574.4998 finished on 2026-12-19: the real sample used the full 3600 s budget,
+  fitting 4,788 of 14,250 candidates, and that truncation went **unrecorded**. Now `fit_candidates` records
+  `truncated`, `n_unfitted_max` and `fit_budget_s` per sample, and `summary.py` counts truncated windows.
+- The A and B budgets fall to 1200 s per sample (configs updated mid-run; each window records its own budget);
+  MB stays at 3600 s.
+- CLAUDE.md updated to Phase 2b (the user asked).
+- Launched 1 MB + 2 A + 3 B workers under caffeinate (10 cores, other projects share the load). Disk: 22 GB free;
+  the project uses 1.0 GB.

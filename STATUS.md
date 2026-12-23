@@ -1,14 +1,21 @@
 # STATUS: overwritten at each milestone
 
-**Updated:** 2026-12-19 16:40 GMT
+**Updated:** 2026-12-23 12:00 GMT
 **Phase:** 2a (development plus first windows). The user said "resume" on 2026-12-19 and supplied the Holman 2018
-and Heinze 2022 PDFs. Phase 2b (all windows, multi-week) is **not** started.
+and Heinze 2022 PDFs. Phase 2b approved and launched on 2026-12-23.
 
-## Running jobs
-- Track B (`trkB_v1`) worker PID 66157 (parent 66143): window 57574.4998 (9,717 tracklets), running for over an hour
-  (the 1 h fit budget applies to real and control separately). Stop it with `.venv/bin/python src/run.py stop trkB_v1`;
-  the window is then re-queued.
-- MB and Track A are idle (10 and 17 windows done).
+## Running jobs (Phase 2b, launched 2026-12-23 11:53)
+| run | workers | parent PID | log |
+|---|---|---|---|
+| mb_v1 | 1 | 12885 | `logs/run_mb_v1_2026-12-23.log` |
+| trkA_v1 | 2 | 12887 | `logs/run_trkA_v1_2026-12-23.log` |
+| trkB_v1 | 3 | 12889 | `logs/run_trkB_v1_2026-12-23.log` |
+
+- Progress: `.venv/bin/python src/run.py status <run>`. Stop: `.venv/bin/python src/run.py stop <run>` (resumable).
+- Fit budget: 3600 s per sample for MB, 1200 s per sample for A and B. When a window hits it, the output records
+  `truncated` and an upper bound on the unfitted candidates, so completeness can be accounted for.
+- Disk guard: workers stop when free space falls below 5 GB. Output is ~20 KB per window.
+- Expected: roughly 1–2 days wall time. Afterwards: `src/vetrun.py` on each run, then `src/summary.py mb_v1 trkA_v1 trkB_v1`.
 
 ## First-window results (2026-12-19; `src/summary.py`, `results/summary.json`)
 | run | windows | tracklets (used) | accepted real / control | unusual fits real / control | vetted candidates |
@@ -30,14 +37,10 @@ Track A/B links are ordinary main-belt orbits that pass the loose filters at a w
 - Disk: **15 GB free** (falling because of other projects); this project uses ~1.0 GB.
 
 ## Next steps
-1. Cost: Track A takes up to ~1000 s per dense window and Track B up to >1 h. Before Phase 2b, cap candidate
-   counts per hypothesis or add an MB-rate cut to Track B; the estimate for all 268 windows × 3 tracks is ~1–3 CPU-days.
-2. Known-object check of the Track A/B links (SkyBoT/MPCORB), so that "ordinary MB at the wrong hypothesis" is
-   confirmed, not assumed.
-3. MPCORB known-object matcher (streamed; never stored whole).
-4. Injection harness (synthetic ISOs, retrograde objects and TNOs into the real windows).
-5. Track C (distant, season windows) design and implementation.
-6. Public repo `dawnstrata/itf-linking`, after the first-window results.
+1. Let the Phase 2b runs finish; then vet, summarise, commit and push.
+2. Known-object check of the Track A/B links (SkyBoT/MPCORB, streamed).
+3. Injection harness (synthetic ISOs, retrograde objects and TNOs in real windows), for completeness and rate limits.
+4. Track C (distant, season windows): design and build.
 
 ## Open questions for the user
 1. A **daily ITF snapshot-diff job** for the "linked-out" validation set: OK to download 129 MB per day and keep

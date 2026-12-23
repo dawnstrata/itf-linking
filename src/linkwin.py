@@ -26,13 +26,14 @@ def candidates(K, hyps, tref, eps, dt_v, state_filter=None, drop_sub=False):
 
 
 def fit_candidates(cands, K, D, tref, time_budget=None):
-    t0 = time.time(); claimed = set(); acc = []; nfit = 0
+    t0 = time.time(); claimed = set(); acc = []; nfit = 0; left = 0
     nights_trk = H.night_of(K['t1'], K['obs'])
     for L, st0, hyp in sorted(cands, key=lambda c: -len(c[0])):
         free = [i for i in L if K['trk'][i] not in claimed]
         if len(np.unique(nights_trk[free])) < H.MIN_NIGHTS:
             continue
         if time_budget and time.time() - t0 > time_budget:
+            left = sum(1 for c in cands if len(c[0]) <= len(L)) - 0   # upper bound on unfitted candidates
             break
         ii = det_index(D, K['trk'][L])
         nfit += 1
@@ -50,4 +51,5 @@ def fit_candidates(cands, K, D, tref, time_budget=None):
                         state=f['state'].tolist(), hyp=list(hyp),
                         **{k: float(v[0]) for k, v in el.items()}))
         claimed |= set(kt.tolist())
-    return acc, dict(n_cand=len(cands), n_fit=nfit, fit_s=time.time() - t0)
+    return acc, dict(n_cand=len(cands), n_fit=nfit, fit_s=time.time() - t0, truncated=bool(left), n_unfitted_max=left,
+                     fit_budget_s=time_budget)

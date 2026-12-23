@@ -18,7 +18,8 @@ def one(run):
              unusual_real=sum(r['sample'] == 'real' for r in rows), unusual_ctrl=sum(r['sample'] == 'control' for r in rows),
              cand_real=sum(r['sample'] == 'real' and r['candidate'] for r in rows),
              cand_ctrl=sum(r['sample'] == 'control' and r['candidate'] for r in rows),
-             vetted_windows=len(V))
+             vetted_windows=len(V),
+             truncated=sum(w['real'].get('truncated', False) or w['control'].get('truncated', False) for w in wins))
     return s
 
 

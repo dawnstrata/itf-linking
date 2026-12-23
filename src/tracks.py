@@ -25,10 +25,10 @@ TRACKS = {
                filter=None, fit_budget_s=3600),
     'A': dict(half=15.0, eps=2e-3, dt_v=2.0,
               r=[round(float(x), 4) for x in np.geomspace(0.6, 12.0, 24)], rdot=_grid(-0.035, 0.035, 0.001),
-              filter='unbound', exclude_mba_box=True, fit_budget_s=3600),
+              filter='unbound', exclude_mba_box=True, fit_budget_s=1200),
     'B': dict(half=15.0, eps=2e-3, dt_v=2.0,
               r=[0.8, 0.9, 1.0, 1.1, 1.2, 1.3] + [round(float(x), 4) for x in np.geomspace(1.5, 6.0, 10)],
-              rdot=_grid(-0.012, 0.012, 0.001), filter='retro', fit_budget_s=3600),
+              rdot=_grid(-0.012, 0.012, 0.001), filter='retro', fit_budget_s=1200),
 }
 
 

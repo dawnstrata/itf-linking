@@ -48,7 +48,7 @@
   0.012
  ],
  "filter": "retro",
- "fit_budget_s": 3600,
+ "fit_budget_s": 1200,
  "track": "B",
  "tag": "2026-12-19"
 }
