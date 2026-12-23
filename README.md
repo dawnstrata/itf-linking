@@ -14,7 +14,9 @@ a calibrated null result (for example an upper limit on the interstellar-object 
 **Status (2026-12-23): Phase 2b done for the main-belt, unbound and retrograde tracks (268 lunation windows,
 2.01 M tracklets). No interstellar or retrograde candidate survives follow-up** (see
 `results/candidates_review_2026-12-23.json`; the false positives were Jupiter's moon Himalia and two mis-links).
-Completeness (injection) and the distant track are next. See `STATUS.md` (live state),
+**Track C (30–1000 au):** 36 linked objects, all at 30–70 au (faint Subaru HSC TNO-distance objects not
+known to SkyBoT), 0 control links, nothing at 100–1000 au (`results/trackC_objects_2026-12-23.json`).
+Completeness (injection) is next. See `STATUS.md` (live state),
 `LOG.md` (dated decisions and results) and `PLAN.md` (the full plan).
 
 ## Method in brief
@@ -30,7 +32,8 @@ Completeness (injection) and the distant track are next. See `STATUS.md` (live s
   - **MB** (main-belt calibration): no filter.
   - **A** (unbound): only states faster than 0.85 × escape speed, with main-belt-rate tracklets removed first.
   - **B** (retrograde): only states with i > 80°.
-  - **C** (distant, season windows): in development.
+  - **C** (distant, 30–1000 au): Bernstein–Khushalani pair-and-extend linking in ±60-day windows, with a
+    bound-orbit refit (`src/distant.py`).
 - **Acceptance:** a topocentric, light-time-corrected two-body least-squares fit that passes a χ² test against a
   per-observatory astrometric noise model.
 - **Controls:** every window is re-run with each night's tracklets rotated by a random ±1–3° about the ecliptic

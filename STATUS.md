@@ -1,6 +1,6 @@
 # STATUS: overwritten at each milestone
 
-**Updated:** 2026-12-23 16:30 GMT
+**Updated:** 2026-12-23 22:30 GMT
 **Phase:** 2a (development plus first windows). The user said "resume" on 2026-12-19 and supplied the Holman 2018
 and Heinze 2022 PDFs. Phase 2b approved and launched on 2026-12-23.
 
@@ -26,12 +26,22 @@ limit: completeness needs the injection harness.
 - `logs/failed_launch/`: 6 tiny logs from a mis-quoted launch (kept, not deleted).
 - Disk: **15 GB free** (falling because of other projects); this project uses ~1.0 GB.
 
+## Track C results (2026-12-23; `results/trackC_objects_2026-12-23.json`)
+- `src/distant.py`: Bernstein–Khushalani pair-and-extend linker over a 14,234-tracklet pool (kinematically consistent
+  with 30–1000 au), ±60 d windows every 30 d (371 windows), with a night-rotated control and a bound refit.
+- Injection self-test (`src/distant_selftest.py`, densest HSC window): 22/24 synthetic objects at 35–800 au
+  recovered, distances good to ~1–3%, no mixed links.
+- Full run: 97 real / **0 control** links → **36 unique objects, all at r = 30–70 au** (Kuiper-belt distances;
+  35 of 36 are Subaru HSC T09 at mag 23–26, in HSC-SSP fields). SkyBoT knows none of them (nearest catalogued
+  objects are unrelated main-belt asteroids ≥ 25″ away). The farthest is at r = 70.1 ± 0.2 au (3 nights, 36 d arc).
+- **Nothing at 100–1000 au.** Not yet a limit: the HSC footprint is small, and Track C completeness over the
+  real cadence has not been measured.
+
 ## Next steps
-1. **Injection harness:** synthetic ISOs, retrograde objects and TNOs injected into real windows and run through
-   the same pipeline, so the Phase 2b null becomes completeness and rate limits.
-2. Known-object match of all accepted links (MPCORB / SkyBoT, streamed): purity, and what the ITF residue contains.
-3. **Track C** (100–1000 au, season windows): design and build.
-4. Implement the 3-tracklet "unconfirmed until extended" rule in `vetrun.py` (run `extend.py` automatically).
+1. Cross-season linking of the 36 Track C objects (same HSC fields revisited in later years) → multi-opposition orbits.
+2. Injection harness for all tracks (completeness, ISO-rate and distant-body limits).
+3. Known-object match of all accepted MB/A/B links (purity, census of the ITF residue).
+4. Implement the 3-tracklet "unconfirmed until extended" rule in `vetrun.py`.
 
 ## Open questions for the user
 1. A **daily ITF snapshot-diff job** for the "linked-out" validation set: OK to download 129 MB per day and keep
@@ -39,3 +49,5 @@ limit: completeness needs the injection harness.
 2. Do you have an MPC account or token, or LSST data rights? Neither is required.
 3. **CLAUDE.md still says "Phase 1 / waiting"**: an edit to it was blocked by the permission classifier on
    2026-12-19; it needs updating to Phase 2a (with the user's OK).
+3. Reporting the 36 apparently unidentified HSC TNO-distance links to the MPC would need an MPC submission route
+   (account/observatory-code rules) and the user's decision; the observations are HSC's, already in the ITF.

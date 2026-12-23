@@ -178,3 +178,29 @@
   constraint for the Δχ² test alone.
 - **Result: no ISO or retrograde candidate in the ITF residue for these tracks.** This is not yet a rate limit:
   completeness from injection comes next.
+
+## 2026-12-23 (evening): Track C built and run
+
+- **Design (`src/distant.py`).** At r ≳ 50 au, HelioLinC's straight-line heliocentric extrapolation at a wrong r
+  fails over a season: Earth's path bends ~0.5 au in 120 d, so r would need gridding to ~0.1%. Instead the
+  Bernstein–Khushalani tangent-plane equations are rearranged to be exactly linear in (α, β, α̇, β̇, γ = 1/r):
+  θ = A + Ȧ t + γ g, with g = θ (O·n) − (O·e1, O·e2). The neglected terms (γ̇, gravity, light-time) are ≲ 3″ in a
+  ±60 d window for r ≥ 30 au.
+  - Each cross-night pair fixes the track as a linear function of γ; every other tracklet then gives a
+    closed-form best γ and residual.
+  - The largest γ-consistent group with a bound tangential speed, ≥ 3 nights and an arc ≥ 7 d is pre-screened
+    by the linear 5-parameter BK fit, then fitted with the full topocentric fit.
+  - Short arcs fix distance but not velocity, so free fits often give e > 1. If the bound-by-construction refit
+    is acceptable (χ² p ≥ 1e-3), the bound orbit is adopted.
+- **Pool:** 14,234 tracklets consistent with 30–1000 au (5,683 for ≥ 100 au); 9,202 are T09.
+- **Self-test** (24 synthetic objects at 35–800 au injected into the densest HSC window, 58585): 22 recovered with
+  distances good to ~1–3%. The two misses have a 7.0 d arc (at the limit) and 3 nights. No mixed links.
+- **Full run:** 371 windows in ~5 min (4 workers): **97 real / 0 control links → 36 unique objects, all at
+  30–70 au**, bound fits, 35 of 36 from Subaru HSC (T09, mag 23–26, in HSC-SSP fields: RA ≈ 150, 186, 340, 35).
+  - SkyBoT finds no catalogued object at any of them; the nearest are unrelated main-belt asteroids ≥ 25″ away
+    and ≥ 3 mag brighter.
+  - The farthest is r = 70.1 ± 0.2 au (3 nights, 36 d arc, mag 25.2).
+  - These look like real, faint TNOs that HSC observed and the MPC never linked. As always: candidates until
+    recovered over another season.
+- **Nothing at 100–1000 au.** This is not a limit until completeness is measured over the real cadence and
+  footprint.
