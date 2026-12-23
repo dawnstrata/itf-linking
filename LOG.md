@@ -223,3 +223,23 @@
   - SkyBoT has no catalogued object at either.
 - **Tentative** (one new tracklet): 8 real vs 2 control (object 16: 9 vs 7). These are not significant, and the
   ≥ 2-night rule stands.
+
+## 2026-12-24 (01:30): known-object check of the two two-season TNOs
+
+- **`src/known_check.py`.** JPL sb_ident (all catalogued objects, current orbits) in 2×2° fields at every tracklet
+  epoch. Slow movers (< 8″/h) are listed with offsets and ephemeris errors. The automatic "consistent" test is
+  useless: lost objects with errors of tens of degrees pass it. The real check is below.
+- The fields are full of TNOs designated from the **same HSC/Rubin nights** (2026 DB93/DB88/DK92/DH88 with arcs
+  2026-02-19 → 04-20; 2025 HK110, Rubin 2025-04-25 → 05-04; 2014 TU85, HSC 2014-09-18 → 2015-11-06).
+  Their date ranges coincide with ours, which first suggested identity.
+- **Compared at observation level** (MPC get-obs vs our ITF detections on the same nights), all are different
+  objects:
+  - object 7 vs 2026 DB93: 214–495″;
+  - object 7 vs 2025 HK110: 1,076–1,109″;
+  - object 35 vs 2014 TU85: 988–1,038″.
+  - Orbits differ too (e.g. 2025 HK110 has i = 29.9° vs 6.4°).
+- **Verdict:** neither object matches a catalogued object. Any object observed on these nights would have an
+  accurate ephemeris there. The remaining loophole is a poorly determined object designated only from other
+  nights and lying outside the 1° half-width fields.
+- **Credit:** under MPC rules, discovery credit for a new designation would go to the HSC/Rubin observers; our part
+  is the identification (linkage). Reporting is the user's decision.

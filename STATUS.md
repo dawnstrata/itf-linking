@@ -1,6 +1,6 @@
 # STATUS: overwritten at each milestone
 
-**Updated:** 2026-12-24 00:30 GMT
+**Updated:** 2026-12-24 01:30 GMT
 **Phase:** 2a (development plus first windows). The user said "resume" on 2026-12-19 and supplied the Holman 2018
 and Heinze 2022 PDFs. Phase 2b approved and launched on 2026-12-23.
 
@@ -48,7 +48,10 @@ limit: completeness needs the injection harness.
     i = 19.4°, q = 29.4 au.
 - 8 "tentative" single-tracklet extensions are **not** significant: the control gives 2 (object 16: 9 real vs
   7 control).
-- None of these is known to SkyBoT.
+- None of these is known to SkyBoT. **Checked further on 2026-12-24** (`results/known_object_verdicts_2026-12-24.json`):
+  JPL sb_ident fields at every epoch, plus MPC observations of the suspects designated on the same nights
+  (2026 DB93, 2025 HK110, 2014 TU85). These are neighbouring TNOs from the same HSC/Rubin campaigns, 214–1,100″
+  away on the same nights. **Neither object matches any catalogued object.**
 
 ## Next steps
 2. Injection harness for all tracks (completeness, ISO-rate and distant-body limits).
