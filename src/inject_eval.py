@@ -20,8 +20,11 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('run'); ap.add_argument('inj'); ap.add_argument('--vet', action='store_true')
+    ap.add_argument('--vet-max', type=int, default=200)
     a = ap.parse_args()
     T = json.load(open(f'data/inject/{a.inj}/truth.json')); pop = T['pop']; objs = T['objects']
+    for k, o in enumerate(objs):          # chunk-local ids in v1 truth files are not unique: renumber
+        o['id'] = k
     owner = {t: o['id'] for o in objs for t in o['trks']}
     rec = {}
     for f in glob.glob(f'runs/{a.run}/win_*.json'):
@@ -51,7 +54,7 @@ def main():
                 (r['i'] is not None and r['i'] > 90) if pop == 'retro' else bool(r['bound'])
         rows.append(row)
     if a.vet and pop in ('iso', 'retro'):
-        vet_rows(rows, rec, pop)
+        vet_rows(rows, rec, pop, a.vet_max)
     out = dict(run=a.run, inj=a.inj, pop=pop, n_obj=len(rows), n_observed3=sum(r['n_nights'] >= 3 for r in rows),
                n_recovered=sum(r['recovered'] for r in rows), rows=rows)
     out['bins'] = binned(rows, pop, T)
@@ -64,16 +67,24 @@ def main():
         print('  limit:', out['bins']['limit'])
 
 
-def vet_rows(rows, rec, pop):
+def vet_rows(rows, rec, pop, nmax):
     import vet
     import heliolinc as H
     from window import load_window, det_index
-    from vetrun import vet_sigma
+    from vetrun import vet_sigma, near_planet, VINF_MAX
+    from geometry import elements
     kind = 'bound' if pop == 'iso' else 'prograde'
+    import time
     cache = {}
-    for r in rows:
-        if not r.get('recovered') or not r.get('class_property'):
-            continue
+    todo = [r for r in rows if r.get('recovered') and r.get('class_property')]
+    rng = np.random.default_rng(0)
+    if len(todo) > nmax:                    # random subsample: the vet pass fraction is then applied to the rest
+        todo = [todo[i] for i in sorted(rng.choice(len(todo), nmax, replace=False))]
+    todo.sort(key=lambda r: rec[r['id']]['win'])
+    t0 = time.time()
+    for k, r in enumerate(todo):
+        if k % 10 == 0:
+            print(f'  vet {k}/{len(todo)} ({time.time() - t0:.0f}s)', flush=True)
         L = rec[r['id']]['link']; c = rec[r['id']]['win']
         if c not in cache:
             cache = {c: load_window(c, 15.0)}
@@ -83,7 +94,12 @@ def vet_rows(rows, rec, pop):
         ii = det_index(D, np.array(trks)); Ks = {k: v[[pos[t] for t in trks]] for k, v in K.items()}
         s = vet.significance(np.array(L['state']), c, D['mjd'][ii], D['O'][ii], D['u'][ii], kind, Ks,
                              sig=vet_sigma(D['obs'][ii]))
-        r['dchi2'] = s['dchi2']; r['significant'] = bool(s['significant'])
+        st = np.array(L['state']); vinf = elements(st[None, :3], st[None, 3:])['vinf'][0]
+        planet = near_planet(D['mjd'][ii], D['u'][ii])
+        r['dchi2'] = s['dchi2']
+        # the real-data candidate criterion, minus SkyBoT (synthetic objects are never catalogued)
+        r['significant'] = bool(s['significant'] and (not np.isfinite(vinf) or vinf <= VINF_MAX)
+                                and L['n_nights'] >= H.MIN_NIGHTS and planet is None)
 
 
 def binned(rows, pop, T):
@@ -98,15 +114,20 @@ def binned(rows, pop, T):
             obs3 = [r for r in b if r['n_nights'] >= 3]
             recd = [r for r in b if r['recovered']]
             cp = [r for r in recd if r.get('class_property')]
-            sg = [r for r in cp if r.get('significant')]
+            vt = [r for r in cp if 'significant' in r]
+            sg = [r for r in vt if r['significant']]
             ent = dict(H=f'{lo:.0f}-{hi:.0f}', n=len(b), observed3=len(obs3), recovered=len(recd),
                        eff_given_observed=round(len(recd) / len(obs3), 3) if obs3 else None,
-                       class_property=len(cp), significant=len(sg) if any('significant' in r for r in b) else None)
+                       class_property=len(cp), vetted=len(vt), vet_pass=len(sg))
             if pop == 'iso':
                 wsum = sum(r['true_weight'] * r['true_w_imp'] for r in b)
                 ent['V_eff_frac'] = float(sum(r['true_weight'] * r['true_w_imp'] for r in recd) / max(len(b), 1))
                 ent['V_eff_frac_class'] = float(sum(r['true_weight'] * r['true_w_imp'] for r in cp) / max(len(b), 1))
             tab.append(ent)
+        # vet pass fraction (pooled over H: the subsample is small), applied to every bin
+        VT = [r for r in rows if 'significant' in r]
+        fpass = (sum(r['significant'] for r in VT) / len(VT)) if VT else None
+        out['vet_pass_fraction'] = fpass; out['n_vetted'] = len(VT)
         if pop == 'iso':
             # n_win snapshots per window, objects per window per H bin = len(b)/n_windows; volume per snapshot
             R, R0 = T['r_iso'], 0.3
@@ -117,7 +138,7 @@ def binned(rows, pop, T):
             for ent in tab:
                 nb = ent['n'] / nwin                  # snapshots per window in this H bin
                 # expected window-detections per unit density: vol * nwin * (sum of weights of recovered / n in bin)
-                ex = vol * nwin * ent['V_eff_frac_class']
+                ex = vol * nwin * ent['V_eff_frac_class'] * (fpass if fpass is not None else 1.0)
                 lim[ent['H']] = dict(window_detections_per_unit_density_au3=ex,
                                      n95_upper_au3=(3.0 / ex) if ex > 0 else None)
             out['limit'] = dict(note='0 candidates observed; Poisson 95% upper limit 3.0 events. Expected counts are '

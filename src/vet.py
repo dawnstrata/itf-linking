@@ -102,6 +102,42 @@ def seeds_from_tracklets(Ksub, tref, r_grid=SEED_R, rd_grid=SEED_RDOT):
     return out
 
 
+def prograde_mirrors(st):
+    """Prograde seeds from a retrograde state: reverse/shrink the azimuthal velocity (h_z = |r_xy| v_phi), keeping
+    radial and vertical motion. Without these, a truly retrograde link has no prograde seed at all (its own
+    HelioLinC states are all retrograde) and the constrained fit fails (dchi2 None) instead of being tested."""
+    st = np.asarray(st, float); r, v = st[:3], st[3:]
+    zr = np.cross([0.0, 0.0, 1.0], r); n = np.linalg.norm(zr)
+    if n == 0:
+        return []
+    ph = zr / n; vphi = v @ ph
+    if vphi >= 0:
+        return []
+    out = []
+    for f in (1.0, 0.5, 0.2, 0.05, 0.01):
+        out.append(np.r_[r, v - vphi * ph + f * abs(vphi) * ph])
+    return out
+
+
+def _cyl_basis(r):
+    rxy = np.array([r[0], r[1], 0.0]); n = np.linalg.norm(rxy)
+    er = rxy / n if n > 0 else np.array([1.0, 0.0, 0.0])
+    return er, np.cross([0.0, 0.0, 1.0], er), np.array([0.0, 0.0, 1.0])
+
+
+def _pro_state(p, vs):
+    """p = (x, y, z, a, w, c): v = vs * (a e_r + softplus(w) e_phi + c e_z), so h_z = |r_xy| v_phi >= 0 always."""
+    r = p[:3]; er, ep, ez = _cyl_basis(r)
+    sp = np.logaddexp(0.0, p[4])
+    return np.r_[r, vs * (p[3] * er + sp * ep + p[5] * ez)]
+
+
+def _pro_params(st, vs):
+    r, v = st[:3], st[3:] / vs; er, ep, ez = _cyl_basis(r)
+    vp = max(v @ ep, 1e-6)
+    return np.r_[r, v @ er, vp + np.log(-np.expm1(-vp)), v @ ez]          # inverse softplus
+
+
 def _bound_state(p):
     """p = (x, y, z, theta, phi, w): position (au) + velocity direction angles + speed = 0.999 v_esc sigmoid(w)."""
     r = p[:3]; rn = np.linalg.norm(r)
@@ -122,7 +158,14 @@ def _refine(st, tref, t, O, u, kind, stages=3):
     for _ in range(stages):
         te = F.emission_times(st, tref, t, O)
         try:
-            if kind == 'bound':
+            if kind == 'prograde':
+                vs = np.linalg.norm(st[3:]) or 1e-3
+                p0 = _pro_params(st, vs)
+                sc = np.r_[np.full(3, max(np.linalg.norm(st[:3]), 1) * 1e-3), 1e-2, 1e-2, 1e-2]
+                res = least_squares(lambda x: _res(_pro_state(p0 + x * sc, vs), tref, te, O, u),
+                                    np.zeros(6), method='trf', max_nfev=600)
+                st = _pro_state(p0 + res.x * sc, vs)
+            elif kind == 'bound':
                 p0 = _bound_params(st)
                 sc = np.r_[np.full(3, max(np.linalg.norm(st[:3]), 1) * 1e-3), 1e-2, 1e-2, 0.1]
                 res = least_squares(lambda x: _res(_bound_state(p0 + x * sc), tref, te, O, u),
@@ -172,7 +215,11 @@ def significance(state, tref, t, O, u, kind, Ksub, sig=None):
     seeds = seeds_from_tracklets(Ksub, tref)
     c2f, stf = best_fit(seeds + [np.asarray(state)], tref, t, O, u, None)
     c2f = min(c2f, chi2_of(state, tref, t, O, u))
-    c2c, stc = best_fit(seeds, tref, t, O, u, kind)
+    cseeds = seeds
+    if kind == 'prograde':
+        cseeds = seeds + [m for s0 in seeds + [np.asarray(state), stf if stf is not None else np.asarray(state)]
+                          for m in prograde_mirrors(s0)]
+    c2c, stc = best_fit(cseeds, tref, t, O, u, kind)
     if not np.isfinite(c2c):
         return dict(kind=kind, chi2_free=c2f, chi2_constrained=None, dchi2=None, significant=None)
     d = c2c - c2f

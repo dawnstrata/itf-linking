@@ -1,11 +1,19 @@
 # STATUS: overwritten at each milestone
 
-**Updated:** 2026-12-24 01:30 GMT
+**Updated:** 2026-12-24 00:30 GMT (injection harness running)
 **Phase:** 2a (development plus first windows). The user said "resume" on 2026-12-19 and supplied the Holman 2018
 and Heinze 2022 PDFs. Phase 2b approved and launched on 2026-12-23.
 
-## Running jobs
-None. **Phase 2b (MB / A / B over all 268 windows) finished on 2026-12-23 at 15:45.**
+## Running jobs (injection-recovery, started 2026-12-23 23:39)
+- `run.py work injA_v1` (ISOs, `data/inject/iso_v1`, 53,600 snapshots; 200 per window, H 14–23), 3 workers,
+  log `logs/run_injA_v1_2026-12-24.log`. Stop: `ITF_INJECT=data/inject/iso_v1 .venv/bin/python src/run.py stop injA_v1`.
+- `run.py work injB_v1` (retrograde, `data/inject/retro_v1`, 16,080 objects), 2 workers, log `logs/run_injB_v1_2026-12-24.log`.
+- `inject.py make distant_v1` (4,000 distant objects over 1998–2026), 2 workers, log `logs/inject_distant_v1_2026-12-24.log`;
+  afterwards: `distant.py init injC_v1` with ITF_INJECT and `no_control` in its config, then `work`.
+- All injection runs have `no_control: true` in `runs/<run>/config.json` and must be run with `ITF_INJECT` set.
+- Evaluate: `src/inject_eval.py <run> <inject-name>` → `results/inject/<run>.json`.
+- Memory: 11 Python processes pushed macOS swap to 13 GB (disk 21 → 13 GB free) on 2026-12-23; keep ≤ ~5 workers in total.
+- Phase 2b (MB / A / B over all 268 windows) finished on 2026-12-23 at 15:45.
 
 ## Phase 2b results (`results/summary.json`, `results/candidates_review_2026-12-23.json`)
 | run | windows | tracklets (used) | accepted real / control | unusual fits real / control | passed vets | after follow-up |

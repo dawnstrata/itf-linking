@@ -291,7 +291,9 @@ def process(run, key):
     tref = float(key)
     K, D = load_pool_window(tref)
     out = dict(center=tref, n_trk=int(len(K['t1'])), half=HALF)
-    for label in ('real', 'control'):
+    no_ctrl = json.load(open(f'runs/{run}/config.json')).get('no_control', False)   # injection runs
+    out['control'] = dict(link_s=0.0, fit_s=0.0, links=[])
+    for label in (('real',) if no_ctrl else ('real', 'control')):
         if label == 'real':
             KK, DD = K, D
         else:

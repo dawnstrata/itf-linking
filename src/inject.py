@@ -136,7 +136,8 @@ def observe(rng, obj, K, SM, t_lo, t_hi, step, mode='ideal'):
     tg = np.arange(t_lo, t_hi + step, step)
     Og = observer_helio(tg, np.array(['500'] * len(tg)))
     ug, Xg = topo(x0, v0, t0, tg, Og)
-    if np.min(phase_mag(Hm, Xg, Og)) > SM[5] + 0.5:          # fainter than every survey everywhere: skip
+    Vg = phase_mag(Hm, Xg, Og)
+    if np.min(Vg) > SM[5] + 0.5:          # fainter than every survey everywhere: skip
         return []
     # candidate real tracklets near the path (radius: largest coverage + motion over half a step)
     mot = np.r_[np.degrees(np.arccos(np.clip(np.einsum('ij,ij->i', ug[1:], ug[:-1]), -1, 1))), 0]
@@ -175,14 +176,25 @@ def observe(rng, obj, K, SM, t_lo, t_hi, step, mode='ideal'):
                 key = (o, int(H.night_of(np.array([K['t1'][r]]), np.array([o]))[0]))
                 if key not in visits:
                     visits[key] = (K['t1'][r], K['t2'][r], int(K['n'][r]), False)
-    out = []
+    # one batched observer-position call per object (astropy per-call overhead dominates otherwise)
+    vl = []
     for (o, nt), (a1, a2, nn, proxy) in visits.items():
         if o not in M:
             continue
-        sm = M[o]
+        # cheap pre-cut with the geocentric grid: skip visits clearly too faint
+        if np.interp(0.5 * (a1 + a2), tg, Vg) > M[o]['m_lim'] + 0.5:
+            continue
         n = int(min(max(nn, 2), 6))
-        tt = np.linspace(a1, a2, n)
-        Ot = observer_helio(tt, np.array([o] * n))
+        vl.append((o, np.linspace(a1, a2, n), proxy))
+    out = []
+    if not vl:
+        return out
+    Tall = np.concatenate([v[1] for v in vl]); Sall = np.concatenate([[v[0]] * len(v[1]) for v in vl])
+    Oall = observer_helio(Tall, Sall)
+    k0 = 0
+    for o, tt, proxy in vl:
+        n = len(tt); Ot = Oall[k0:k0 + n]; k0 += n
+        sm = M[o]
         ut, Xt = topo(x0, v0, t0, tt, Ot)
         V = float(np.mean(phase_mag(Hm, Xt, Ot)))
         dt = (tt[-1] - tt[0]) * 24
@@ -303,6 +315,8 @@ def _write(name, pop, args, parts):
     trows = {k: sum((p[0][k] for p in parts), []) for k in parts[0][0]}
     drows = {k: sum((p[1][k] for p in parts), []) for k in parts[0][1]}
     truth = sum((p[2] for p in parts), [])
+    for k, t in enumerate(truth):
+        t['id'] = k
     d = f'data/inject/{name}'; os.makedirs(d, exist_ok=True)
     schema_t = pq.read_schema(sorted(__import__('glob').glob(f'data/derived/trk_{TAG}/part_*.parquet'))[0])
     pq.write_table(pa.table({k: pa.array(v, type=schema_t.field(k).type) for k, v in trows.items()}), f'{d}/trk.parquet')

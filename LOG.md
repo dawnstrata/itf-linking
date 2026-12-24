@@ -261,3 +261,22 @@
   known benchmark blind" step that Skydex asks for, and it validates the pipeline.
 - **Data-quality issues reported on Skydex** for ITF codes 705, 309, T08 and G96 are listed in STATUS.md; to
   handle in the pipeline.
+
+## 2026-12-24: injection harness built; it found a vetting bug
+- `src/inject.py` injects synthetic objects only where real surveys reported ITF tracklets that night. Coverage
+  comes from each wide survey's per-night dec range and minimum elongation, taken from its own ITF tracklets.
+  The plain "near a real ITF tracklet" proxy turned out far too sparse: median 50 unlinked tracklets per night for
+  F51 and 26 for G96. Depth is the 95th percentile of that survey's ITF magnitudes; rate limits are its
+  1st–99.5th percentiles; fill factor 0.8; per-site σ. Codes 705/309 are excluded. The synthetic files are merged
+  through `ITF_INJECT` (`window.load_trk`/`read_dets`, `distant.pool_index`). Injection runs skip the control.
+  `src/inject_eval.py` scores recovery (≥ 3 own tracklets, ≥ 75% purity), efficiency and limits.
+- **Bug found by injection (real impact):** `vet.significance(kind='prograde')` took seeds only from the link's
+  own HelioLinC states. For a truly retrograde object these are all retrograde, so no prograde seed survived.
+  Worse, the soft-penalty refit always ended a hair on the retrograde side and failed the strict side check.
+  Result: dchi2 = None, counted as "not significant". **0 of 20 synthetic retrograde objects passed.** Fix: a hard
+  prograde parametrisation (v_φ = softplus(w) ≥ 0) plus azimuthally mirrored seeds. Now 19 of 20 pass (the one
+  failure has dchi2 = 1). Real runs were re-vetted; the old files are kept as `runs/*/vetted_v1_prograde_seedbug.json`.
+  Four real links had dchi2 = None (3 MB, 1 B); the Track B one now fits with e = 306 (v∞ ≫ 100 km/s, a mis-link).
+- An object-id collision across generator chunks (ids were chunk-local) was fixed before any results were used.
+- Memory: 11 concurrent Python processes pushed macOS swap to 13 GB, and disk free fell from 21 to 13 GB. Since
+  then ≤ ~7 processes are kept running.

@@ -589,8 +589,8 @@
 "prograde": {
 "kind": "prograde",
 "chi2_free": 6.9022656732852035,
-"chi2_constrained": 6.9022656732852035,
-"dchi2": 0.0,
+"chi2_constrained": 6.945153147827862,
+"dchi2": 0.04288747454265884,
 "significant": false
 }
 },
@@ -622,8 +622,8 @@
 "prograde": {
 "kind": "prograde",
 "chi2_free": 6.414637144225377,
-"chi2_constrained": 6.414637144225377,
-"dchi2": 0.0,
+"chi2_constrained": 6.679400016143565,
+"dchi2": 0.2647628719181876,
 "significant": false
 }
 },
@@ -655,8 +655,8 @@
 "prograde": {
 "kind": "prograde",
 "chi2_free": 13.229410209194386,
-"chi2_constrained": 13.229410209194386,
-"dchi2": 0.0,
+"chi2_constrained": 13.230902996237916,
+"dchi2": 0.0014927870435297308,
 "significant": false
 }
 },
@@ -756,9 +756,9 @@
 "prograde": {
 "kind": "prograde",
 "chi2_free": 20.395404899301344,
-"chi2_constrained": null,
-"dchi2": null,
-"significant": null
+"chi2_constrained": 437.91165404427903,
+"dchi2": 417.5162491449777,
+"significant": true
 }
 },
 "near_planet": null,
@@ -796,8 +796,8 @@
 "prograde": {
 "kind": "prograde",
 "chi2_free": 18.056350304430275,
-"chi2_constrained": 18.056350304430275,
-"dchi2": 0.0,
+"chi2_constrained": 18.182506647450833,
+"dchi2": 0.12615634302055767,
 "significant": false
 }
 },
@@ -869,8 +869,8 @@
 "prograde": {
 "kind": "prograde",
 "chi2_free": 18.072143221758814,
-"chi2_constrained": 18.101426316747215,
-"dchi2": 0.02928309498840065,
+"chi2_constrained": 18.17718936795663,
+"dchi2": 0.1050461461978145,
 "significant": false
 }
 },
@@ -915,8 +915,8 @@
 "prograde": {
 "kind": "prograde",
 "chi2_free": 8.929012074896177,
-"chi2_constrained": 8.929012074896177,
-"dchi2": 0.0,
+"chi2_constrained": 9.155890051992774,
+"dchi2": 0.2268779770965974,
 "significant": false
 }
 },
@@ -955,8 +955,8 @@
 "prograde": {
 "kind": "prograde",
 "chi2_free": 19.5559412177364,
-"chi2_constrained": 19.5559412177364,
-"dchi2": 0.0,
+"chi2_constrained": 19.615195756589923,
+"dchi2": 0.05925453885352283,
 "significant": false
 }
 },
@@ -1809,8 +1809,8 @@
 "prograde": {
 "kind": "prograde",
 "chi2_free": 2.128037055981814,
-"chi2_constrained": 23.980309121238765,
-"dchi2": 21.85227206525695,
+"chi2_constrained": 23.97511269653724,
+"dchi2": 21.847075640555428,
 "significant": true
 }
 },
