@@ -14,13 +14,18 @@ Everything is a *candidate* until it is independently recovered. A well-calibrat
 limit, is a valid result.
 
 ## Current phase
-**Phase 2b (the user OK'd the full run on 2026-12-23): all 268 lunation windows for the MB, A (unbound) and
-B (retrograde) tracks.** Public repo: github.com/dawnstrata/itf-linking. Track C (distant) is still to build.
+**Done by 2026-12-24 (all null, see STATUS.md):** Phase 2b (268 windows × MB/A/B tracks), Track C distant
+search (`src/distant.py`), cross-season linking (`src/xseason.py`), and injection-recovery completeness
+(`src/inject.py make|resum`, run the normal pipeline with `ITF_INJECT=data/inject/<name>` and `no_control`,
+then `src/inject_eval.py`). Public repo: github.com/dawnstrata/itf-linking. Next steps are in STATUS.md.
 Runs: `src/run.py init|work|status|stop <run>` (ledger in `runs/<run>/`), then `src/vetrun.py <run>` and
 `src/summary.py <runs>`. Stop with `run.py stop <run>`, never by killing only the parent process.
+**Before calling anything new: check MPC/JPL/SkyBoT and Skydex (macrogrants/skydex); posting there needs the
+user's OK.** 3-tracklet unusual links stay "unconfirmed" until extended (`src/extend.py`).
+Keep ≤ ~7 Python processes at once (swap eats disk).
 
 ## Hard constraints
-- Disk: ~22 GB free on 2026-12-23 (shared with other projects). Stream and bin data and keep derived products small. **Ask before any download
+- Disk: ~15–21 GB free on 2026-12-24 (shared with other projects). Stream and bin data and keep derived products small. **Ask before any download
   over ~2 GB. Never delete anything without asking the user first and giving sizes.**
 - Credit: Craig Walton, ORCID 0000-0003-2659-644X. Git author: dawnstrata, using the GitHub no-reply email
   (44843735+dawnstrata@users.noreply.github.com).
