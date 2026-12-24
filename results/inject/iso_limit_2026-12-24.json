@@ -1,0 +1,72 @@
+{
+ "R_au": 8.0,
+ "n_windows": 268,
+ "vet_pass": 0.97,
+ "multiplicity_assumed": 2.0,
+ "per_H": {
+  "14-15": {
+   "expected_window_detections_per_au3": 17897.74048697068,
+   "n95_au3_naive": 0.0001676189238627055,
+   "n95_au3_conservative": 0.000335237847725411
+  },
+  "15-16": {
+   "expected_window_detections_per_au3": 7670.18831046284,
+   "n95_au3_naive": 0.0003911246867182811,
+   "n95_au3_conservative": 0.0007822493734365622
+  },
+  "16-17": {
+   "expected_window_detections_per_au3": 2586.8877123170364,
+   "n95_au3_naive": 0.0011596947118021389,
+   "n95_au3_conservative": 0.0023193894236042778
+  },
+  "17-18": {
+   "expected_window_detections_per_au3": 872.7488046090162,
+   "n95_au3_naive": 0.0034374151922717026,
+   "n95_au3_conservative": 0.006874830384543405
+  },
+  "18-19": {
+   "expected_window_detections_per_au3": 131.4592885426165,
+   "n95_au3_naive": 0.022820753354582925,
+   "n95_au3_conservative": 0.04564150670916585
+  },
+  "19-20": {
+   "expected_window_detections_per_au3": 89.81594805601777,
+   "n95_au3_naive": 0.03340164040943947,
+   "n95_au3_conservative": 0.06680328081887894
+  },
+  "20-21": {
+   "expected_window_detections_per_au3": 0.0,
+   "n95_au3_naive": null,
+   "n95_au3_conservative": null
+  },
+  "21-22": {
+   "expected_window_detections_per_au3": 0.0,
+   "n95_au3_naive": null,
+   "n95_au3_conservative": null
+  },
+  "22-23": {
+   "expected_window_detections_per_au3": 0.0,
+   "n95_au3_naive": null,
+   "n95_au3_conservative": null
+  }
+ },
+ "cumulative_alpha0p5": {
+  "H<16": {
+   "n95_au3_conservative": 0.0006582808822159786,
+   "oumuamua_scaled_expectation_au3": 0.0001
+  },
+  "H<17": {
+   "n95_au3_conservative": 0.0012900042483726878,
+   "oumuamua_scaled_expectation_au3": 0.00031622776601683794
+  },
+  "H<18": {
+   "n95_au3_conservative": 0.002901938598264571,
+   "oumuamua_scaled_expectation_au3": 0.001
+  },
+  "H<19": {
+   "n95_au3_conservative": 0.008067601303161412,
+   "oumuamua_scaled_expectation_au3": 0.0031622776601683794
+  }
+ },
+ "note": "0 candidates; Poisson 95% (3 events). Inactive bare nuclei (no coma), v_inf from local stellar kinematics, gravitational focusing included. Conservative = x m=2 (one object recoverable in up to two windows). Cumulative: dN/dH ~ 10^(0.5H), objects with H<14 given zero efficiency (conservative). Expectation: 0.1 au^-3 for H<22 (Oumuamua-based estimates are of order 0.1-0.2) scaled with the same slope."
+}

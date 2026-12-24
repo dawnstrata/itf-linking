@@ -280,3 +280,18 @@
 - An object-id collision across generator chunks (ids were chunk-local) was fixed before any results were used.
 - Memory: 11 concurrent Python processes pushed macOS swap to 13 GB, and disk free fell from 21 to 13 GB. Since
   then ≤ ~7 processes are kept running.
+
+## 2026-12-24 03:20: injection-recovery results
+- Track B (retro_v1, 16,080 objects): recovery given ≥ 3 observed nights is 72–86 % at H 14–18; 97 % of a 300-object
+  sample pass the fixed vets. Coverage is the binding term: only 3.9 % of objects are observed on ≥ 3 nights within ±15 d.
+- Track A (iso_v1, 53,600 snapshots): recovery given observed is 43–56 %; vet pass 96 %. ISO 95 % limits, inactive
+  nuclei, multiplicity 2: N(H<16) < 7e-4, N(H<17) < 1.3e-3, N(H<18) < 3e-3 au⁻³. These are 3–6× above an
+  'Oumuamua-scaled expectation: consistent with the null, not constraining.
+- Track C (distant_v1, 4,000 objects): the first run (injC_v1) gave 5–20 % beyond 100 au. Diagnosis: synthetic
+  tracklets had raw endpoints and rms = 0, so the pool speed test assumed 0.1″ errors and rejected them. A harness
+  bug, not a pipeline bug. After re-summarising with `tracklets.summarise` (injC_v2), V < 22 recovery is
+  70 / 56 / 42 % at 30–100 / 100–300 / 300–1000 au under optimistic coverage, and 9 / 4 / 4 % under the pessimistic
+  proxy coverage. The coverage model dominates the uncertainty. The null is not a Planet Nine constraint.
+- MB re-vet after the prograde fix: one new pass, T09 window 57220 (trk 780079/787661/846850; e = 2.1, i = 162°, q = 0.22,
+  v∞ = 68 km/s, 3 tracklets, 8 d arc, mag 24). Rates agree with the fit, but the extension test finds nothing within
+  ~200″. Unconfirmed; most likely a chance alignment in a dense deep field.

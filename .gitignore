@@ -6,3 +6,8 @@ __pycache__/
 .DS_Store
 refs/ObsCodes.html
 runs/*/win_*.json.tmp
+
+# injection: full per-object rows and run windows are local (reproducible); compact *_bins.json are committed
+results/inject/inj*_v[0-9].json
+results/inject/inj*_rawendpoints.json
+runs/inj*/

@@ -1,0 +1,165 @@
+{
+ "run": "injA_v1",
+ "inj": "iso_v1",
+ "pop": "iso",
+ "n_obj": 53600,
+ "n_observed3": 689,
+ "n_recovered": 363,
+ "bins": {
+  "vet_pass_fraction": 0.97,
+  "n_vetted": 300,
+  "limit": {
+   "note": "0 candidates observed; Poisson 95% upper limit 3.0 events. Expected counts are window-detections (an object seen in several windows counts several times), so divide n95 by the multiplicity (see the multiplicity estimate) for a conservative limit.",
+   "per_H": {
+    "14-15": {
+     "window_detections_per_unit_density_au3": 17897.74048697068,
+     "n95_upper_au3": 0.0001676189238627055
+    },
+    "15-16": {
+     "window_detections_per_unit_density_au3": 7670.18831046284,
+     "n95_upper_au3": 0.0003911246867182811
+    },
+    "16-17": {
+     "window_detections_per_unit_density_au3": 2586.8877123170364,
+     "n95_upper_au3": 0.0011596947118021389
+    },
+    "17-18": {
+     "window_detections_per_unit_density_au3": 872.7488046090162,
+     "n95_upper_au3": 0.0034374151922717026
+    },
+    "18-19": {
+     "window_detections_per_unit_density_au3": 131.4592885426165,
+     "n95_upper_au3": 0.022820753354582925
+    },
+    "19-20": {
+     "window_detections_per_unit_density_au3": 89.81594805601777,
+     "n95_upper_au3": 0.03340164040943947
+    },
+    "20-21": {
+     "window_detections_per_unit_density_au3": 0.0,
+     "n95_upper_au3": null
+    },
+    "21-22": {
+     "window_detections_per_unit_density_au3": 0.0,
+     "n95_upper_au3": null
+    },
+    "22-23": {
+     "window_detections_per_unit_density_au3": 0.0,
+     "n95_upper_au3": null
+    }
+   },
+   "snapshots_per_window": 200.0,
+   "n_windows": 268
+  },
+  "table": [
+   {
+    "H": "14-15",
+    "n": 6012,
+    "observed3": 374,
+    "recovered": 205,
+    "eff_given_observed": 0.548,
+    "class_property": 202,
+    "vetted": 162,
+    "vet_pass": 157,
+    "V_eff_frac": 0.03265617769161321,
+    "V_eff_frac_class": 0.03210376819387964
+   },
+   {
+    "H": "15-16",
+    "n": 5955,
+    "observed3": 178,
+    "recovered": 100,
+    "eff_given_observed": 0.562,
+    "class_property": 100,
+    "vetted": 85,
+    "vet_pass": 83,
+    "V_eff_frac": 0.013758270084526325,
+    "V_eff_frac_class": 0.013758270084526325
+   },
+   {
+    "H": "16-17",
+    "n": 5892,
+    "observed3": 88,
+    "recovered": 38,
+    "eff_given_observed": 0.432,
+    "class_property": 38,
+    "vetted": 36,
+    "vet_pass": 34,
+    "V_eff_frac": 0.004640185922925868,
+    "V_eff_frac_class": 0.004640185922925868
+   },
+   {
+    "H": "17-18",
+    "n": 6004,
+    "observed3": 28,
+    "recovered": 15,
+    "eff_given_observed": 0.536,
+    "class_property": 15,
+    "vetted": 12,
+    "vet_pass": 12,
+    "V_eff_frac": 0.0015654783538207255,
+    "V_eff_frac_class": 0.0015654783538207255
+   },
+   {
+    "H": "18-19",
+    "n": 5937,
+    "observed3": 14,
+    "recovered": 3,
+    "eff_given_observed": 0.214,
+    "class_property": 3,
+    "vetted": 3,
+    "vet_pass": 3,
+    "V_eff_frac": 0.00023580286737182542,
+    "V_eff_frac_class": 0.00023580286737182542
+   },
+   {
+    "H": "19-20",
+    "n": 5950,
+    "observed3": 6,
+    "recovered": 2,
+    "eff_given_observed": 0.333,
+    "class_property": 2,
+    "vetted": 2,
+    "vet_pass": 2,
+    "V_eff_frac": 0.00016110583224754143,
+    "V_eff_frac_class": 0.00016110583224754143
+   },
+   {
+    "H": "20-21",
+    "n": 5990,
+    "observed3": 1,
+    "recovered": 0,
+    "eff_given_observed": 0.0,
+    "class_property": 0,
+    "vetted": 0,
+    "vet_pass": 0,
+    "V_eff_frac": 0.0,
+    "V_eff_frac_class": 0.0
+   },
+   {
+    "H": "21-22",
+    "n": 5974,
+    "observed3": 0,
+    "recovered": 0,
+    "eff_given_observed": null,
+    "class_property": 0,
+    "vetted": 0,
+    "vet_pass": 0,
+    "V_eff_frac": 0.0,
+    "V_eff_frac_class": 0.0
+   },
+   {
+    "H": "22-23",
+    "n": 5886,
+    "observed3": 0,
+    "recovered": 0,
+    "eff_given_observed": null,
+    "class_property": 0,
+    "vetted": 0,
+    "vet_pass": 0,
+    "V_eff_frac": 0.0,
+    "V_eff_frac_class": 0.0
+   }
+  ]
+ }
+}

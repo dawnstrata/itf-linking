@@ -1,0 +1,23 @@
+{
+ "note": "V_opp < 22, |beta| <= 30 deg, 1998-2026. ideal = wide surveys cover their whole nightly dec/elongation range (optimistic); proxy = only within R_cov of a real ITF tracklet that night (pessimistic). Truth lies between.",
+ "bins": {
+  "30-100": {
+   "n": 706,
+   "eff_ideal_coverage": 0.704,
+   "frac_proxy_coverage_3nights": 0.096,
+   "eff_proxy_coverage": 0.091
+  },
+  "100-300": {
+   "n": 585,
+   "eff_ideal_coverage": 0.556,
+   "frac_proxy_coverage_3nights": 0.041,
+   "eff_proxy_coverage": 0.039
+  },
+  "300-1000": {
+   "n": 719,
+   "eff_ideal_coverage": 0.421,
+   "frac_proxy_coverage_3nights": 0.038,
+   "eff_proxy_coverage": 0.035
+  }
+ }
+}

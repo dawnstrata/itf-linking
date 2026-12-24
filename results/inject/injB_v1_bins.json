@@ -1,0 +1,94 @@
+{
+ "run": "injB_v1",
+ "inj": "retro_v1",
+ "pop": "retro",
+ "n_obj": 16080,
+ "n_observed3": 619,
+ "n_recovered": 504,
+ "bins": {
+  "vet_pass_fraction": 0.9733333333333334,
+  "n_vetted": 300,
+  "table": [
+   {
+    "H": "14-15",
+    "n": 2051,
+    "observed3": 256,
+    "recovered": 221,
+    "eff_given_observed": 0.863,
+    "class_property": 219,
+    "vetted": 135,
+    "vet_pass": 129
+   },
+   {
+    "H": "15-16",
+    "n": 1944,
+    "observed3": 149,
+    "recovered": 120,
+    "eff_given_observed": 0.805,
+    "class_property": 117,
+    "vetted": 69,
+    "vet_pass": 68
+   },
+   {
+    "H": "16-17",
+    "n": 2058,
+    "observed3": 99,
+    "recovered": 84,
+    "eff_given_observed": 0.848,
+    "class_property": 82,
+    "vetted": 47,
+    "vet_pass": 47
+   },
+   {
+    "H": "17-18",
+    "n": 2069,
+    "observed3": 78,
+    "recovered": 56,
+    "eff_given_observed": 0.718,
+    "class_property": 55,
+    "vetted": 34,
+    "vet_pass": 33
+   },
+   {
+    "H": "18-19",
+    "n": 1999,
+    "observed3": 23,
+    "recovered": 15,
+    "eff_given_observed": 0.652,
+    "class_property": 14,
+    "vetted": 9,
+    "vet_pass": 9
+   },
+   {
+    "H": "19-20",
+    "n": 1999,
+    "observed3": 12,
+    "recovered": 8,
+    "eff_given_observed": 0.667,
+    "class_property": 8,
+    "vetted": 6,
+    "vet_pass": 6
+   },
+   {
+    "H": "20-21",
+    "n": 1945,
+    "observed3": 2,
+    "recovered": 0,
+    "eff_given_observed": 0.0,
+    "class_property": 0,
+    "vetted": 0,
+    "vet_pass": 0
+   },
+   {
+    "H": "21-22",
+    "n": 2015,
+    "observed3": 0,
+    "recovered": 0,
+    "eff_given_observed": null,
+    "class_property": 0,
+    "vetted": 0,
+    "vet_pass": 0
+   }
+  ]
+ }
+}

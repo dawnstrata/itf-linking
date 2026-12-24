@@ -327,11 +327,41 @@ def _write(name, pop, args, parts):
     print(f"{name}: {len(truth)} objects, {len(trows['trk'])} synthetic tracklets; {len(det)} observed on >= 3 nights")
 
 
+def resummarise(name):
+    """Re-derive the synthetic tracklet table from det.parquet with the SAME code that built the real one
+    (tracklets.summarise: linear-fit endpoints, fitted rate and measured rms). v1 tables used raw noisy endpoints
+    and rms = 0, which made distant.pool_mask assume 0.1" errors and reject slow distant objects."""
+    import tracklets as TR
+    d = f'data/inject/{name}'
+    tb = pq.read_table(f'{d}/det.parquet')
+    T = {c: tb.column(c).to_numpy(zero_copy_only=False) for c in tb.column_names}
+    T['sx'] = np.nan_to_num(T['sx'].astype(float), nan=np.nan)
+    ids = np.unique(T['trk'])
+    parts = []
+    # contiguous id blocks (one per generator chunk)
+    br = np.nonzero(np.diff(ids) > 1)[0]
+    for blk in np.split(ids, br + 1):
+        lo, hi = int(blk[0]), int(blk[-1]) + 1
+        for a in range(lo, hi, 200_000):
+            S = TR.summarise(T, a, min(a + 200_000, hi))
+            keep = S['n'] > 0
+            parts.append({k: v[keep] for k, v in S.items()})
+    S = {k: np.concatenate([p_[k] for p_ in parts]) for k in parts[0]}
+    schema_t = pq.read_schema(sorted(__import__('glob').glob(f'data/derived/trk_{TAG}/part_*.parquet'))[0])
+    old = pq.read_table(f'{d}/trk.parquet')
+    os.replace(f'{d}/trk.parquet', f'{d}/trk_v1_rawendpoints.parquet')
+    pq.write_table(pa.table({k: pa.array(S[k], type=schema_t.field(k).type) for k in schema_t.names}), f'{d}/trk.parquet')
+    print(f'{name}: {len(S["trk"])} tracklets re-summarised (was {old.num_rows}); median rms {np.nanmedian(S["rms"]):.2f}"')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd'); ap.add_argument('name')
-    ap.add_argument('--pop', required=True); ap.add_argument('--n-per-window', type=int, default=20)
+    ap.add_argument('--pop', default=None); ap.add_argument('--n-per-window', type=int, default=20)
     ap.add_argument('--n', type=int, default=4000); ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--workers', type=int, default=1)
     a = ap.parse_args()
     if a.cmd == 'make':
         make(a.name, a.pop, a)
+        resummarise(a.name)
+    elif a.cmd == 'resum':
+        resummarise(a.name)

@@ -1,19 +1,33 @@
 # STATUS: overwritten at each milestone
 
-**Updated:** 2026-12-24 00:30 GMT (injection harness running)
+**Updated:** 2026-12-24 03:20 GMT (injection-recovery done)
 **Phase:** 2a (development plus first windows). The user said "resume" on 2026-12-19 and supplied the Holman 2018
 and Heinze 2022 PDFs. Phase 2b approved and launched on 2026-12-23.
 
-## Running jobs (injection-recovery, started 2026-12-23 23:39)
-- `run.py work injA_v1` (ISOs, `data/inject/iso_v1`, 53,600 snapshots; 200 per window, H 14–23), 3 workers,
-  log `logs/run_injA_v1_2026-12-24.log`. Stop: `ITF_INJECT=data/inject/iso_v1 .venv/bin/python src/run.py stop injA_v1`.
-- `run.py work injB_v1` (retrograde, `data/inject/retro_v1`, 16,080 objects), 2 workers, log `logs/run_injB_v1_2026-12-24.log`.
-- `inject.py make distant_v1` (4,000 distant objects over 1998–2026), 2 workers, log `logs/inject_distant_v1_2026-12-24.log`;
-  afterwards: `distant.py init injC_v1` with ITF_INJECT and `no_control` in its config, then `work`.
-- All injection runs have `no_control: true` in `runs/<run>/config.json` and must be run with `ITF_INJECT` set.
-- Evaluate: `src/inject_eval.py <run> <inject-name>` → `results/inject/<run>.json`.
-- Memory: 11 Python processes pushed macOS swap to 13 GB (disk 21 → 13 GB free) on 2026-12-23; keep ≤ ~5 workers in total.
-- Phase 2b (MB / A / B over all 268 windows) finished on 2026-12-23 at 15:45.
+## Running jobs
+None. Injection-recovery (A, B, C) finished on 2026-12-24 at 03:10.
+
+## Injection-recovery results (2026-12-24; `results/inject/`)
+Synthetic objects are observed only where real surveys reported ITF tracklets (`src/inject.py`), run through the
+unchanged pipeline with `ITF_INJECT`, and scored by `src/inject_eval.py`.
+| population | injected | observed ≥ 3 nights | recovered given observed | pass vets | notes |
+|---|---|---|---|---|---|
+| ISO (Track A, ±15 d snapshots in an 8 au sphere) | 53,600 | 689 | 43–56 % (H 14–18) | 96 % of 300 | MBA-rate pre-filter costs some |
+| retrograde a 1–6 au (Track B) | 16,080 | 619 | 72–86 % (H 14–18) | 97 % of 300 | after the vet fix below |
+| distant 30–1000 au, V_opp < 22 (Track C) | 2,010 | ~90 % (in 28 yr) | 70 / 56 / 42 % at 30–100 / 100–300 / 300–1000 au | — | optimistic coverage; pessimistic 9 / 4 / 4 % |
+- **ISO limit** (`iso_limit_2026-12-24.json`; 0 candidates, 95 %, inactive nuclei, multiplicity 2):
+  N(H<16) < 7e-4, N(H<17) < 1.3e-3, N(H<18) < 3e-3 au⁻³. An 'Oumuamua-based density (~0.1 au⁻³ for H < 22,
+  slope 0.5) predicts 1e-4 / 3e-4 / 1e-3. **The limit is 3–6× weaker than expectation: consistent, not yet constraining.**
+- **Distant bodies:** for V < 22 within 30° of the ecliptic, the chance Track C would have linked a body at
+  100–1000 au lies between ~4 % (only near real ITF tracklets) and ~50 % (whole nightly survey footprint). Beyond
+  V ≈ 22 only the deep surveys contribute, so efficiency is < 8 %. **The null is not a meaningful Planet Nine constraint.**
+- **Bug found and fixed:** prograde vetting could never test a truly retrograde link (dchi2 = None, which counted
+  as rejection). MB/A/B were re-vetted. Track B still has 0 candidates. MB now passes 3, all 3-tracklet links:
+  the 2 known mis-links plus a new T09 link in window 57220 (e = 2.1, i = 162°, q = 0.22, v∞ = 68 km/s,
+  8 d arc, mag 24). The new link fails the extension test (nearest 200″) and **stays unconfirmed, most likely a chance alignment**.
+- Harness caveats: synthetic tracklets are re-summarised with `tracklets.summarise` (v1 raw endpoints and rms = 0
+  broke the Track C pool). The A/B injections still use raw endpoints, so their efficiencies are slightly
+  conservative. Codes 705/309 are excluded; fill factor 0.8.
 
 ## Phase 2b results (`results/summary.json`, `results/candidates_review_2026-12-23.json`)
 | run | windows | tracklets (used) | accepted real / control | unusual fits real / control | passed vets | after follow-up |
@@ -64,7 +78,9 @@ limit: completeness needs the injection harness.
   Our results are independent blind recoveries, which makes them useful benchmarks.
 
 ## Next steps
-2. Injection harness for all tracks (completeness, ISO-rate and distant-body limits).
+1. Real survey footprints (MPC pointing database, or ZTF/PS1/CSS field logs) to narrow the distant-body
+   completeness range (4–50 %), which is set by the coverage model rather than by the pipeline.
+2. Re-run the A/B injections with re-summarised tracklets (`inject.py resum iso_v1|retro_v1`); about 3 h.
 3. Known-object match of all accepted MB/A/B links (purity, census of the ITF residue).
 4. Implement the 3-tracklet "unconfirmed until extended" rule in `vetrun.py`.
 
