@@ -19,6 +19,18 @@ known to SkyBoT), 0 control links, nothing at 100–1000 au (`results/trackC_obj
 Completeness (injection) is next. See `STATUS.md` (live state),
 `LOG.md` (dated decisions and results) and `PLAN.md` (the full plan).
 
+## Completeness (injection-recovery, 2026-12-24)
+Synthetic objects were injected only where real surveys reported ITF tracklets, then passed through the unchanged
+pipeline (`src/inject.py`, `src/inject_eval.py`; compact results in `results/inject/`).
+- Recovery given ≥ 3 observed nights: retrograde 72–86 %, interstellar 43–56 % (H 14–18); about 96 % then pass vetting.
+- ISO 95 % upper limits (0 candidates, inactive nuclei): N(H<16) < 7e-4, N(H<18) < 3e-3 au⁻³. This is 3–6× above
+  an 'Oumuamua-scaled expectation, so the null is consistent but not yet constraining.
+- Distant bodies with V < 22 within 30° of the ecliptic: linked with 42–56 % probability at 100–1000 au if the wide
+  surveys covered their whole nightly footprint, but only ~4 % if coverage is restricted to near real ITF
+  tracklets. The truth lies between, and the null is not a Planet Nine constraint.
+- Injection also exposed a vetting bug (retrograde links could never be tested against a prograde orbit); it is
+  fixed, and the real links have been re-vetted.
+
 ## Method in brief
 
 - **Data:** the ITF snapshot of 2026-12-19: 8.89 M detections and 2.52 M tracklets, 1998–2026, from 887
